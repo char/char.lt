@@ -238,6 +238,7 @@ const fileInput = graphContainer.querySelector('input[type="file"]');
 let graph;
 
 async function showGraph(load, scrollDate) {
+  loadObserver.disconnect();
   loadButton.hidden = false;
   loadButton.disabled = true;
   fileInput.disabled = true;
@@ -275,4 +276,7 @@ fileInput.addEventListener("change", () => {
   if (file) showGraph(() => loadUploadedTimestamps(file));
 });
 
-showGraph(loadTimestamps, initialScrollDate);
+const loadObserver = new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting) showGraph(loadTimestamps, initialScrollDate);
+});
+loadObserver.observe(graphContainer);
