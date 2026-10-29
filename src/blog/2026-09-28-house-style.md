@@ -2,7 +2,7 @@
 title: "talkin' about talkin'"
 description: thinkin bout that 21st century informal written english revolution
 stylesheets:
-  - /css/fakeshot-github.css
+  - /css/blog/fakeshot-github.css
 ---
 
 you might have noticed that all my posts have been written in a super informal style lately. so here's a "why do you type like that now?" blog post. and sure, there's an easy answer that lowercase aesthetics[^bcinter] are part and parcel of queer+online+girlypop+zoomer sociolect (and at a certain level there's kind of a foot-in-the-door phenomenon where "visibly transgender" is already a baseline level of professionally-offputting to begin with, so you're already chained to conspicuity), but there's more to it, i think.

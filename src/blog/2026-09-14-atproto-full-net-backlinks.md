@@ -4,7 +4,7 @@ description: "economical full-network-scale application-agnostic data storage"
 stylesheets:
   - /css/vendor/katex.min.css
   - /css/terminal.css
-  - /css/atproto-backlinks.css
+  - /css/blog/atproto-backlinks.css
 ---
 
 a prototype of the following design is available at [backlinks.cerulea.blue](https://backlinks.cerulea.blue).

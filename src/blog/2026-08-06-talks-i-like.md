@@ -2,7 +2,7 @@
 title: some software talks i like
 description: "some talks that i think you should watch if you like watching talks"
 stylesheets:
-  - /css/talks-i-like.css
+  - /css/blog/talks-i-like.css
 ---
 
 there are lots of recorded software talks! i have seen some of them. like anything with high volume & high variance in quality (tiktok, music, etc), it's often best to go through an intermediary for prefiltering. i will be your software talks filter today.

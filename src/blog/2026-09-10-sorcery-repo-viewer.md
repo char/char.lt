@@ -2,8 +2,8 @@
 title: what if my git host were a static site generator?
 description: "introducing: sorcery, the source-ery.."
 stylesheets:
-  - /css/sorcery.css
-  - /css/fakeshot-sorcery.css
+  - /css/blog/sorcery.css
+  - /css/blog/fakeshot-sorcery.css
 ---
 
 i have been running several personal git forges for, at this point, almost half my life :o i like running my own dev infrastructure, not only because i'm almost always 120ms+ away from `us-east-1`, but because sysadmin is just plain fun :3 in 2015 i had a Gogs instance which became a Gitea instance which became a Forgejo instance, and i've also deployed GitLab/Forgejo several other times for various groups i've been a member of. i like the communal collaborative git forge, and Forgejo is great at this!

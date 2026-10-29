@@ -4,7 +4,7 @@ description: using sun.misc.Unsafe to force -Xverify:none at runtime
 featured: true
 stylesheets:
   - /css/vendor/katex.min.css
-  - /css/fakeshot-idea.css
+  - /css/blog/fakeshot-idea.css
 ---
 
 An adventure with Java bytecode, HotSpot VM internals, `sun.misc.Unsafe`, and the power of Java.
