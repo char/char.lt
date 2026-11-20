@@ -117,6 +117,22 @@ const customizeMarkdown = (md: any) => {
     return renderFence(tokens, idx, options, env, self);
   };
 
+  const mapTextTokens = (state: any, fn: (text: string) => string) => {
+    for (const token of state.tokens) {
+      if (token.type !== "inline" || !token.children) continue;
+      for (const child of token.children) {
+        if (child.type === "text") child.content = fn(child.content);
+      }
+    }
+  };
+  // hack :3 shield two-dot ellipses from being replaced by markdown-it (\0 is stripped by normalize)
+  md.core.ruler.before("replacements", "protect_two_dots", (state: any) => {
+    mapTextTokens(state, (text) => text.replace(/(?<!\.)\.\.(?!\.)/g, "\0"));
+  });
+  md.core.ruler.after("replacements", "restore_two_dots", (state: any) => {
+    mapTextTokens(state, (text) => text.replaceAll("\0", ".."));
+  });
+
   // footnote captions without surrounding square brackets
   md.renderer.rules.footnote_caption = (tokens: any, idx: any) => {
     let n = Number(tokens[idx].meta.id + 1).toString();
