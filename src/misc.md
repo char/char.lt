@@ -1,24 +1,12 @@
 ---
-title: charlotte!
-layout: main-page.ts
+title: misc - charlotte!
 ---
 
 <section id="intro">
-<header>
-<div>
 
-<h1>charlotte!<br>computer programmer &amp; toys-player</h1>
+<h1>i'm charlotte!</h1>
 
 i love playing in niches and intersections between disciplines are basically like a niche farm. i write code and i'm a music producer and i like doing VFX.
-
-</div>
-<picture>
-  <source type="image/avif" srcset="/assets/pfp-256.avif 1x, /assets/pfp.avif 2x" />
-  <source type="image/webp" srcset="/assets/pfp-256.webp 1x, /assets/pfp.webp 2x" />
-  <img class="profile-picture" src="/assets/pfp-256.jpg" srcset="/assets/pfp.jpg 2x" alt="Charlotte" />
-</picture>
-
-</header>
 
 right now i'm working on:
 - micro-sized web libraries

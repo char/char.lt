@@ -20,9 +20,13 @@
   </head>
   <body>
     <main>
-      {{ include "./navbar.vto" }}
+      {{ if !content.standalone }}
+        {{ include "./navbar.vto" }}
+      {{ /if }}
       {{ content.body }}
-      {{ include "./footer.vto" }}
+      {{ if !content.standalone }}
+        {{ include "./footer.vto" }}
+      {{ /if }}
     </main>
   </body>
 </html>

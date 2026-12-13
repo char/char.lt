@@ -1,6 +1,7 @@
 ---
-title: what if my git host were a static site generator?
-description: "introducing: sorcery, the source-ery.."
+title: "sorcery: a modern & lightweight static git host"
+description: "surviving the internet's background radiation"
+featured: true
 stylesheets:
   - /css/blog/sorcery.css
   - /css/blog/fakeshot-sorcery.css

@@ -27,13 +27,8 @@ if (profilePicture && wantsMotion) {
     profilePicture.classList.add("is-squishing");
   };
 
+  profilePicture.disabled = false;
   profilePicture.addEventListener("click", squish);
-  profilePicture.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      squish();
-    }
-  });
   profilePicture.addEventListener("animationend", () => {
     profilePicture.classList.remove("is-squishing");
   });

@@ -1,6 +1,7 @@
 ---
 title: "designing a storage engine for AT Protocol backlinks"
 description: "economical full-network-scale application-agnostic data storage"
+featured: true
 stylesheets:
   - /css/vendor/katex.min.css
   - /css/terminal.css

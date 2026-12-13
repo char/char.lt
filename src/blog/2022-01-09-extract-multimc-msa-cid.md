@@ -1,7 +1,6 @@
 ---
 title: '"Reverse Engineering" MultiMC on windows to get its MSAClientID'
 description: It's more like reading a post-it note of a password kept inside of a glass box
-featured: true
 ---
 
 The [MultiMC maintainers are being kind of annoying to packagers](https://github.com/PolyMC/PolyMC/wiki/FAQ#why-was-this-fork-made) right now. If you'd like to package your own build of MultiMC, you'd best be able to get an MSA Client ID, right? I've created this handy guide for you to get it yourself, in case it changes!
