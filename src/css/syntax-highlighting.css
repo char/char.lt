@@ -2,6 +2,7 @@
   --hl-comment: #9da8bb;
   --hl-keyword: #9bedff;
   --hl-builtin: #ff94d1;
+  --hl-constant: #ffc995;
   --hl-string: #95ffc3;
   --hl-ident: #d8a8ff;
   --hl-number: var(--hl-string);
@@ -13,13 +14,17 @@ g-c, g-er {
   color: var(--hl-comment);
 }
 
-g-k, g-cn, g-cb, g-tu, g-tr {
+g-k, g-cb, g-tu, g-tr {
   color: var(--hl-keyword);
   font-weight: bold;
 }
 
 g-t {
   color: var(--hl-builtin);
+}
+
+g-cn {
+  color: var(--hl-constant);
 }
 
 g-s, g-se, g-e {
