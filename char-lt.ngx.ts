@@ -1,4 +1,4 @@
-#!/usr/bin/env -S deno run -A
+#!/usr/bin/env -S avril run
 
 import ngx from "https://char.lt/ngx/v0.1/ngx.ts";
 

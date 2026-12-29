@@ -15,7 +15,7 @@ $ avril task build
 $ # preview on localhost:8080 & rebuild on changes:
 $ avril task serve
 $ # generate nginx config:
-$ deno task ngx
+$ avril task ngx
 $ # start nginx:
 $ nginx -p nginx -c nginx.conf
 $ # reload nginx:
