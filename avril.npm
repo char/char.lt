@@ -3,7 +3,7 @@
   "registry": "https://registry.npmjs.org/",
   "target": "avril",
   "requests": {
-    "katex": "npm:katex@0.18.3",
+    "katex": "npm:katex@^0.19.4",
     "markdown-it": "npm:markdown-it@^15.2.2",
     "markdown-it-anchor": "npm:markdown-it-anchor@^10.1.1",
     "markdown-it-footnote": "npm:markdown-it-footnote@^4.2.0",
@@ -13,7 +13,7 @@
   },
   "graph": {
     "roots": {
-      "katex": "p-d563d440c169096788338db4598c60e47ab003c47caabb53ff82a6e4af8cb7",
+      "katex": "p-d1852f13c911d49a09ade5b483c8f3df1153c2d0356ad89a80cba8cf416f43",
       "markdown-it": "p-5ed9fc0deb959dad372fb23fee40844a3a7cd2552b73d1c6bd065d0fdbf82d",
       "markdown-it-anchor": "p-0f6fcb2a65f8df590f1e60d4501c1498b0bf2ecae87e8afeb67cd405cd1fde",
       "markdown-it-footnote": "https://registry.npmjs.org/|markdown-it-footnote|4.2.0",
@@ -23,9 +23,10 @@
     },
     "specifiers": {
       "npm:argparse@^3.0.4": "3.0.5",
-      "npm:commander@^8.3.0": "8.3.0",
+      "npm:commander@^15.0.0": "15.1.0",
       "npm:entities@^8.1.0": "8.1.0",
-      "npm:katex@0.18.3": "0.18.3",
+      "npm:katex": "0.19.4",
+      "npm:katex@^0.19.4": "0.19.4",
       "npm:linkify-it@^6.1.2": "6.1.3",
       "npm:markdown-it-anchor": "10.1.1",
       "npm:markdown-it-anchor@^10.1.1": "10.1.1",
@@ -51,17 +52,17 @@
         "tarball": "https://registry.npmjs.org/argparse/-/argparse-3.0.5.tgz",
         "integrity": "sha512-U1dXhyJkpza1NJXMyVfCTWtELao3TFxb8BW060AdsHFNCOtfRxPCCB9vQTthvAJJv7WdSX1wFBc6r4/y/zeiyw=="
       },
-      "https://registry.npmjs.org/|commander|8.3.0": {
-        "tarball": "https://registry.npmjs.org/commander/-/commander-8.3.0.tgz",
-        "integrity": "sha512-OkTL9umf+He2DZkUq8f8J9of7yL6RJKI24dVITBmNfZBmri9zYZQrKkuXiKhyfPSu8tUhnVBB1iKXevvnlR4Ww=="
+      "https://registry.npmjs.org/|commander|15.1.0": {
+        "tarball": "https://registry.npmjs.org/commander/-/commander-15.1.0.tgz",
+        "integrity": "sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ=="
       },
       "https://registry.npmjs.org/|entities|8.1.0": {
         "tarball": "https://registry.npmjs.org/entities/-/entities-8.1.0.tgz",
         "integrity": "sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA=="
       },
-      "https://registry.npmjs.org/|katex|0.18.3": {
-        "tarball": "https://registry.npmjs.org/katex/-/katex-0.18.3.tgz",
-        "integrity": "sha512-6kbPr8KiYZpRfNNIw+8Td33njnFzK/ELcw6bI9FzIHysYPatAUdepQimfCX1vG2VCD/5Lv+Gu6P5YA58k8HHmw=="
+      "https://registry.npmjs.org/|katex|0.19.4": {
+        "tarball": "https://registry.npmjs.org/katex/-/katex-0.19.4.tgz",
+        "integrity": "sha512-A6BFAST8DIJsneMOcyX59AYfUi7CMul1Mr37YVBLGtXNaSvhY0LBLZPffzlrLtWz2eAtV2DYrR6RkK1rvq2aXw=="
       },
       "https://registry.npmjs.org/|linkify-it|6.1.3": {
         "tarball": "https://registry.npmjs.org/linkify-it/-/linkify-it-6.1.3.tgz",
@@ -110,8 +111,8 @@
         "deps": {},
         "peers": {}
       },
-      "https://registry.npmjs.org/|commander|8.3.0": {
-        "package": "https://registry.npmjs.org/|commander|8.3.0",
+      "https://registry.npmjs.org/|commander|15.1.0": {
+        "package": "https://registry.npmjs.org/|commander|15.1.0",
         "deps": {},
         "peers": {}
       },
@@ -185,10 +186,10 @@
         },
         "peers": {}
       },
-      "p-d563d440c169096788338db4598c60e47ab003c47caabb53ff82a6e4af8cb7": {
-        "package": "https://registry.npmjs.org/|katex|0.18.3",
+      "p-d1852f13c911d49a09ade5b483c8f3df1153c2d0356ad89a80cba8cf416f43": {
+        "package": "https://registry.npmjs.org/|katex|0.19.4",
         "deps": {
-          "commander": "https://registry.npmjs.org/|commander|8.3.0"
+          "commander": "https://registry.npmjs.org/|commander|15.1.0"
         },
         "peers": {}
       }
