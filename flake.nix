@@ -14,7 +14,7 @@
           pkgs = import nixpkgs-unstable { inherit system; };
         in
         pkgs.mkShell {
-          packages = [ pkgs.deno ];
+          packages = [ pkgs.nodePackages.prettier ];
         };
     };
 }

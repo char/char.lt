@@ -1,0 +1,16 @@
+version: 1
+jsrRegistry: "https://jsr.io/"
+specifiers: {
+  "jsr:@char/justin@^0.4.2": "0.4.2"
+  "jsr:@std/yaml@^1.3.0": "1.3.0"
+}
+packages: {
+  "https://jsr.io/@char/justin/0.4.2_meta.json": "sha256-b36347b7151ad60fe4f38274abfb7ab0eac4d1c8dc85775529ef2595df26f867"
+  "https://jsr.io/@std/yaml/1.3.0_meta.json": "sha256-b250103854378b8b36cbff0fe95aec017d3d9ce86b489c67605180c602fb4922"
+}
+remote: {
+  "https://char.lt/ngx/v0.1/ngx.ts": {
+    checksum: "sha256-5ceb623b4089acef229141ffb91c5de2d5c75c8409562d099701db9b2759d33b"
+    url: "https://char.lt/ngx/v0.1/ngx.ts"
+  }
+}
