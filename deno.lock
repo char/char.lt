@@ -77,7 +77,6 @@
     "jsr:@std/yaml@1.2.0": "1.2.0",
     "jsr:@std/yaml@^1.0.4": "1.0.4",
     "jsr:@std/yaml@^1.0.5": "1.2.0",
-    "npm:@arborium/arborium@^2.18.2": "2.18.2",
     "npm:@js-temporal/polyfill@0.4.4": "0.4.4",
     "npm:@types/estree@1.0.5": "1.0.5",
     "npm:@types/pug@2.0.10": "2.0.10",
@@ -364,9 +363,6 @@
     }
   },
   "npm": {
-    "@arborium/arborium@2.18.2": {
-      "integrity": "sha512-Kgbbb28jfcucpTLaWOYrz4miVNYgE1HL7w3Bpvc/ylk05wduzXwMoPDwfUZqX+PHNhcWPL9KYkK69MIr2a1CvQ=="
-    },
     "@babel/helper-string-parser@7.24.8": {
       "integrity": "sha512-pO9KhhRcuUyGnJWwyEgnRJTSIZHiT+vMD0kPeD+so0l7mxkMT19g3pjY9GTnHySck/hDzq+dtW/4VgnMkippsQ=="
     },
@@ -1845,10 +1841,5 @@
     "https://deno.land/x/xml@7.0.4/parse.ts": "8ae0d8339f589c29ab203dd7887e06325e2064efedfe9c61e2cd6d907443b664",
     "https://deno.land/x/xml@7.0.4/stringify.ts": "f604d3d88b8bdaff11dbc9d57a6e98fd9b353e3bfbafcaa3f421e6b470ea0e02",
     "https://deno.land/x/xml@7.0.4/wasm_xml_parser/wasm_xml_parser.js": "7a75f1be12625a3e7f8368b880aad3803d04dfc547c89236f3f4dde3813c5b36"
-  },
-  "workspace": {
-    "dependencies": [
-      "npm:@arborium/arborium@^2.18.2"
-    ]
   }
 }

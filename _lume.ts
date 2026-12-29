@@ -3,7 +3,7 @@
 import lume from "@lume";
 import extractDate from "@lume/plugins/extract_date.ts";
 import feed from "@lume/plugins/feed.ts";
-import arborium from "./_lume/arborium.ts";
+import glisten from "./_lume/glisten.ts";
 import katex from "@lume/plugins/katex.ts";
 import pug from "@lume/plugins/pug.ts";
 import toml from "@lume/plugins/toml.ts";
@@ -41,7 +41,7 @@ site.use(
     },
   }),
 );
-site.use(arborium());
+site.use(glisten());
 // katex styles/fonts are vendored (css/vendor/katex.min.css), so the plugin
 // must not emit its own /style.css
 site.use(katex({ cssFile: false, options: { displayMode: false } }));

@@ -1,6 +1,5 @@
 {
   "imports": {
-    "@arborium/arborium": "npm:@arborium/arborium@^2.18.2",
     "@lume": "https://cdn.jsdelivr.net/gh/lumeland/lume@3.3.1/mod.ts",
     "@lume/cli": "https://cdn.jsdelivr.net/gh/lumeland/lume@3.3.1/cli.ts",
     "@lume/types": "https://cdn.jsdelivr.net/gh/lumeland/lume@3.3.1/types.ts",
@@ -10,8 +9,9 @@
   },
   "tasks": {
     "lume": "echo \"import '@lume/cli'\" | deno run -A - --config ./_lume.ts",
-    "build": "deno task lume",
-    "serve": "deno task lume -s",
+    "glisten": "avril run tools/glisten.ts",
+    "build": "deno task glisten && deno task lume",
+    "serve": "deno task glisten && deno task lume -s",
     "fmt": "deno run -A npm:prettier@3 --write ."
   },
   "unstable": ["temporal"],

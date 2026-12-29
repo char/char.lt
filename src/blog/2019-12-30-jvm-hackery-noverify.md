@@ -35,14 +35,14 @@ An example of bytecode verification is checking whether jump instructions are at
 
 Here is a simple case where we jump to a label with the `goto` instruction:
 
-<pre><code class="arborium lang-javabytecode"><a-km>public</a-km> <a-tb>int</a-tb> <a-fd>myWeirdMethod</a-fd>():
-  <a-k>goto</a-k> my_label
-  <a-k>sipush</a-k> <a-n>0x06ac</a-n>
-  <a-k>ireturn</a-k>
+<pre><code class="language-javabytecode"><g-k>public</g-k> <g-t>int</g-t> <g-f>myWeirdMethod</g-f>():
+  <g-k>goto</g-k> my_label
+  <g-k>sipush</g-k> <g-n>0x06ac</g-n>
+  <g-k>ireturn</g-k>
 
   my_label:
-  <a-k>sipush</a-k> <a-n>0x1234</a-n>
-  <a-k>ireturn</a-k>
+  <g-k>sipush</g-k> <g-n>0x1234</g-n>
+  <g-k>ireturn</g-k>
 </code></pre>
 
 It decompiles to something like this:
@@ -61,13 +61,13 @@ But if we peruse the [Java bytecode instruction listings](https://en.wikipedia.o
 
 Therefore, we can manipulate our `goto` instruction to jump into the middle of our immediate `short` constant that usually would act as the operand to `sipush`:
 
-<pre><code class="arborium lang-javabytecode"><a-km>public</a-km> <a-tb>int</a-tb> <a-fd>myWeirdMethod</a-fd>():
-  <a-k>goto</a-k> &lt;four bytes forward&gt;
-  <a-k>sipush</a-k> <a-n>0x06ac</a-n>
-  <a-k>ireturn</a-k>
+<pre><code class="language-javabytecode"><g-k>public</g-k> <g-t>int</g-t> <g-f>myWeirdMethod</g-f>():
+  <g-k>goto</g-k> &lt;four bytes forward&gt;
+  <g-k>sipush</g-k> <g-n>0x06ac</g-n>
+  <g-k>ireturn</g-k>
 
-  <a-k>sipush</a-k> <a-n>0x1234</a-n>
-  <a-k>ireturn</a-k>
+  <g-k>sipush</g-k> <g-n>0x1234</g-n>
+  <g-k>ireturn</g-k>
 </code></pre>
 
 Which wouldn't really decompile:
@@ -217,32 +217,32 @@ A few months ago, while looking into different Java profilers, I discovered the 
 
 Anyway, in order for the agent to function, the JVM exposes a few global fields to allow applications to inspect its current state. On an x86_64 Linux install of OpenJDK 8, they look like this:
 
-<pre><code class="arborium lang-bash">$ <a-k>cd</a-k> /usr/lib/jvm/default/jre/lib/amd64/server/
-server/ $ <a-k>nm</a-k> -D libjvm.so | <a-k>grep</a-k> gHotSpot
-<a-n>0000000000d222e0</a-n> B <a-s>gHotSpotVMIntConstantEntryArrayStride</a-s>
-<a-n>0000000000d222f0</a-n> B <a-s>gHotSpotVMIntConstantEntryNameOffset</a-s>
-<a-n>0000000000d222e8</a-n> B <a-s>gHotSpotVMIntConstantEntryValueOffset</a-s>
-<a-n>0000000000ce4568</a-n> D <a-s>gHotSpotVMIntConstants</a-s>
-<a-n>0000000000d222c8</a-n> B <a-s>gHotSpotVMLongConstantEntryArrayStride</a-s>
-<a-n>0000000000d222d8</a-n> B <a-s>gHotSpotVMLongConstantEntryNameOffset</a-s>
-<a-n>0000000000d222d0</a-n> B <a-s>gHotSpotVMLongConstantEntryValueOffset</a-s>
-<a-n>0000000000ce4560</a-n> D <a-s>gHotSpotVMLongConstants</a-s>
-<a-n>0000000000d22338</a-n> B <a-s>gHotSpotVMStructEntryAddressOffset</a-s>
-<a-n>0000000000d22330</a-n> B <a-s>gHotSpotVMStructEntryArrayStride</a-s>
-<a-n>0000000000d22358</a-n> B <a-s>gHotSpotVMStructEntryFieldNameOffset</a-s>
-<a-n>0000000000d22348</a-n> B <a-s>gHotSpotVMStructEntryIsStaticOffset</a-s>
-<a-n>0000000000d22340</a-n> B <a-s>gHotSpotVMStructEntryOffsetOffset</a-s>
-<a-n>0000000000d22360</a-n> B <a-s>gHotSpotVMStructEntryTypeNameOffset</a-s>
-<a-n>0000000000d22350</a-n> B <a-s>gHotSpotVMStructEntryTypeStringOffset</a-s>
-<a-n>0000000000ce4578</a-n> D <a-s>gHotSpotVMStructs</a-s>
-<a-n>0000000000d222f8</a-n> B <a-s>gHotSpotVMTypeEntryArrayStride</a-s>
-<a-n>0000000000d22310</a-n> B <a-s>gHotSpotVMTypeEntryIsIntegerTypeOffset</a-s>
-<a-n>0000000000d22318</a-n> B <a-s>gHotSpotVMTypeEntryIsOopTypeOffset</a-s>
-<a-n>0000000000d22308</a-n> B <a-s>gHotSpotVMTypeEntryIsUnsignedOffset</a-s>
-<a-n>0000000000d22300</a-n> B <a-s>gHotSpotVMTypeEntrySizeOffset</a-s>
-<a-n>0000000000d22320</a-n> B <a-s>gHotSpotVMTypeEntrySuperclassNameOffset</a-s>
-<a-n>0000000000d22328</a-n> B <a-s>gHotSpotVMTypeEntryTypeNameOffset</a-s>
-<a-n>0000000000ce4570</a-n> D <a-s>gHotSpotVMTypes</a-s>
+<pre><code class="language-bash">$ <g-k>cd</g-k> /usr/lib/jvm/default/jre/lib/amd64/server/
+server/ $ <g-k>nm</g-k> -D libjvm.so | <g-k>grep</g-k> gHotSpot
+<g-n>0000000000d222e0</g-n> B <g-s>gHotSpotVMIntConstantEntryArrayStride</g-s>
+<g-n>0000000000d222f0</g-n> B <g-s>gHotSpotVMIntConstantEntryNameOffset</g-s>
+<g-n>0000000000d222e8</g-n> B <g-s>gHotSpotVMIntConstantEntryValueOffset</g-s>
+<g-n>0000000000ce4568</g-n> D <g-s>gHotSpotVMIntConstants</g-s>
+<g-n>0000000000d222c8</g-n> B <g-s>gHotSpotVMLongConstantEntryArrayStride</g-s>
+<g-n>0000000000d222d8</g-n> B <g-s>gHotSpotVMLongConstantEntryNameOffset</g-s>
+<g-n>0000000000d222d0</g-n> B <g-s>gHotSpotVMLongConstantEntryValueOffset</g-s>
+<g-n>0000000000ce4560</g-n> D <g-s>gHotSpotVMLongConstants</g-s>
+<g-n>0000000000d22338</g-n> B <g-s>gHotSpotVMStructEntryAddressOffset</g-s>
+<g-n>0000000000d22330</g-n> B <g-s>gHotSpotVMStructEntryArrayStride</g-s>
+<g-n>0000000000d22358</g-n> B <g-s>gHotSpotVMStructEntryFieldNameOffset</g-s>
+<g-n>0000000000d22348</g-n> B <g-s>gHotSpotVMStructEntryIsStaticOffset</g-s>
+<g-n>0000000000d22340</g-n> B <g-s>gHotSpotVMStructEntryOffsetOffset</g-s>
+<g-n>0000000000d22360</g-n> B <g-s>gHotSpotVMStructEntryTypeNameOffset</g-s>
+<g-n>0000000000d22350</g-n> B <g-s>gHotSpotVMStructEntryTypeStringOffset</g-s>
+<g-n>0000000000ce4578</g-n> D <g-s>gHotSpotVMStructs</g-s>
+<g-n>0000000000d222f8</g-n> B <g-s>gHotSpotVMTypeEntryArrayStride</g-s>
+<g-n>0000000000d22310</g-n> B <g-s>gHotSpotVMTypeEntryIsIntegerTypeOffset</g-s>
+<g-n>0000000000d22318</g-n> B <g-s>gHotSpotVMTypeEntryIsOopTypeOffset</g-s>
+<g-n>0000000000d22308</g-n> B <g-s>gHotSpotVMTypeEntryIsUnsignedOffset</g-s>
+<g-n>0000000000d22300</g-n> B <g-s>gHotSpotVMTypeEntrySizeOffset</g-s>
+<g-n>0000000000d22320</g-n> B <g-s>gHotSpotVMTypeEntrySuperclassNameOffset</g-s>
+<g-n>0000000000d22328</g-n> B <g-s>gHotSpotVMTypeEntryTypeNameOffset</g-s>
+<g-n>0000000000ce4570</g-n> D <g-s>gHotSpotVMTypes</g-s>
 </code></pre>
 
 Now all that's left to do is to find their locations within our own Java process.
