@@ -1,5 +1,5 @@
-import type { Post } from "../build/content.ts";
-import { Document } from "./layout/document.tsx";
+import type { Post } from "#/build/content.ts";
+import { Document } from "#/src/layout/document.tsx";
 
 export const Home = ({ posts }: { posts: Post[] }) => (
   <Document

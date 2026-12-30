@@ -1,7 +1,7 @@
 #!/usr/bin/env -S avril run
 
 import ngx from "https://char.lt/ngx/v0.1/ngx.ts";
-import { outDir } from "./build/out-dir.ts";
+import { outDir } from "#/build/out-dir.ts";
 
 const commonConfig = (base: string, site: string, backend: string) => [
   ["error_page 404 /404.html"],

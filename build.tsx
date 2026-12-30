@@ -1,13 +1,13 @@
 import { copy, writeTextFile } from "avril:fs";
-import { buildAssets } from "./build/assets.ts";
-import { loadPages, loadPosts } from "./build/content.ts";
-import { renderJsonFeed, renderRss } from "./build/feed.ts";
-import { outDir } from "./build/out-dir.ts";
-import { writePage } from "./build/output.ts";
-import { BlogArchive } from "./src/blog/archive.tsx";
+import { buildAssets } from "#/build/assets.ts";
+import { loadPages, loadPosts } from "#/build/content.ts";
+import { renderJsonFeed, renderRss } from "#/build/feed.ts";
+import { outDir } from "#/build/out-dir.ts";
+import { writePage } from "#/build/output.ts";
+import { BlogArchive } from "#/src/blog/archive.tsx";
 import { BlogPost } from "./src/blog/post.tsx";
-import { Home } from "./src/index.tsx";
-import { SimplePage } from "./src/layout/simple-page.tsx";
+import { Home } from "#/src/index.tsx";
+import { SimplePage } from "#/src/layout/simple-page.tsx";
 
 await buildAssets("assets");
 await copy("src/css", `${outDir}/css`);

@@ -1,7 +1,7 @@
 import { exists, readTextFile } from "avril:fs";
 import { resolve, sep } from "avril:path";
 import { process, serve, serveFile, stat } from "avril:std";
-import { outDir } from "../build/out-dir.ts";
+import { outDir } from "#/build/out-dir.ts";
 
 const root = resolve(outDir);
 const port = Number(process.args[0] ?? 8080);

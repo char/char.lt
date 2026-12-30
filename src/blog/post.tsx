@@ -1,5 +1,5 @@
-import type { Post } from "../../build/content.ts";
-import { SitePage } from "../layout/site-page.tsx";
+import type { Post } from "#/build/content.ts";
+import { SitePage } from "#/src/layout/site-page.tsx";
 import { FeedLinks } from "./feed-links.tsx";
 
 export const BlogPost = ({ post }: { post: Post }) => (

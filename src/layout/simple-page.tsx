@@ -1,4 +1,4 @@
-import type { Page } from "../../build/content.ts";
+import type { Page } from "#/build/content.ts";
 import { Html } from "./html.tsx";
 import { SitePage } from "./site-page.tsx";
 
