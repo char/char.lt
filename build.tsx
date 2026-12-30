@@ -1,4 +1,5 @@
 import { copy, writeTextFile } from "avril:fs";
+import { buildAssets } from "./build/assets.ts";
 import { loadPages, loadPosts } from "./build/content.ts";
 import { renderJsonFeed, renderRss } from "./build/feed.ts";
 import { outDir } from "./build/out-dir.ts";
@@ -8,7 +9,7 @@ import { BlogPost } from "./src/blog/post.tsx";
 import { Home } from "./src/index.tsx";
 import { SimplePage } from "./src/layout/simple-page.tsx";
 
-await copy("src/assets", `${outDir}/assets`);
+await buildAssets("assets");
 await copy("src/css", `${outDir}/css`);
 
 const pages = await loadPages();
