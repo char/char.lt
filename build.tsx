@@ -1,14 +1,15 @@
 import { copy, writeTextFile } from "avril:fs";
 import { loadPages, loadPosts } from "./build/content.ts";
 import { renderJsonFeed, renderRss } from "./build/feed.ts";
+import { outDir } from "./build/out-dir.ts";
 import { writePage } from "./build/output.ts";
 import { BlogArchive } from "./src/blog/archive.tsx";
 import { BlogPost } from "./src/blog/post.tsx";
 import { Home } from "./src/index.tsx";
 import { SimplePage } from "./src/layout/simple-page.tsx";
 
-await copy("src/assets", "public/assets");
-await copy("src/css", "public/css");
+await copy("src/assets", `${outDir}/assets`);
+await copy("src/css", `${outDir}/css`);
 
 const pages = await loadPages();
 const posts = await loadPosts();
@@ -21,7 +22,7 @@ await writePage("/blog/", <BlogArchive posts={listed} />);
 for (const post of posts) await writePage(post.url, <BlogPost post={post} />);
 
 const recent = listed.slice(0, 10);
-await writeTextFile("public/blog.rss", renderRss(recent));
-await writeTextFile("public/blog.json", renderJsonFeed(recent));
+await writeTextFile(`${outDir}/blog.rss`, renderRss(recent));
+await writeTextFile(`${outDir}/blog.json`, renderJsonFeed(recent));
 
 console.log(`built ${pages.length} pages & ${posts.length} blog posts`);

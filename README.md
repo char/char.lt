@@ -10,7 +10,7 @@
 Requires `avril`, plus `nix` to build glisten the first time.
 
 ```shell
-$ # build into public/:
+$ # build into .dist/:
 $ avril task build
 $ # preview on localhost:8080 & rebuild on changes:
 $ avril task serve

@@ -4,9 +4,10 @@ import type { VNode } from "preact";
 import { renderToString } from "preact-render-to-string";
 import * as html from "prettier/plugins/html";
 import { format } from "prettier/standalone";
+import { outDir } from "./out-dir.ts";
 
 export const writePage = async (url: string, page: VNode) => {
-  const path = join("public", url.endsWith("/") ? `${url}index.html` : url);
+  const path = join(outDir, url.endsWith("/") ? `${url}index.html` : url);
   await mkdirs(dirname(path));
   await writeTextFile(
     path,
