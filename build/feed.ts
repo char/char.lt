@@ -37,7 +37,6 @@ export const renderRss = (
     <link>${site}</link>
     <atom:link href="${absolute("/blog.rss")}" rel="self" type="application/rss+xml"/>
     <description>${escapeXml(description)}</description>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <language>${language}</language>
 ${posts
   .map(toItem)
