@@ -1,5 +1,22 @@
+import * as j from "@char/justin";
+
 if (!ReadableStream.prototype[Symbol.asyncIterator])
-  await import("./ihatesafari.js");
+  await import("./ihatesafari.ts");
+
+interface MonthStart {
+  row: number;
+  date: Date;
+}
+
+interface Month extends MonthStart {
+  days: number;
+}
+
+interface Graph {
+  figure: HTMLElement;
+  scroller: HTMLElement;
+  resizeObserver: ResizeObserver;
+}
 
 const minute = 60_000;
 const hour = 60 * minute;
@@ -24,11 +41,12 @@ const axisWidth = 56;
 const axisHeight = 48;
 const plotOverhang = 8;
 
-async function loadTimestamps() {
-  const response = await fetch(new URL("./actogram-bins.bin", import.meta.url));
-  if (!response.ok) throw new Error("failed to fetch actogram bins");
+async function loadTimestamps(): Promise<number[]> {
+  const response = await fetch("/assets/blog/non24swd/actogram-bins.bin");
+  if (!response.ok || !response.body)
+    throw new Error("failed to fetch actogram bins");
 
-  const timestamps = [];
+  const timestamps: number[] = [];
   let minutes = 0;
   let delta = 0;
   let factor = 1;
@@ -51,14 +69,24 @@ async function loadTimestamps() {
   return timestamps.filter((timestamp) => timestamp >= cutoffDate);
 }
 
-async function loadUploadedTimestamps(file) {
-  const timestamps = JSON.parse(await file.text());
+const validateTimestamps = j.validation.compile(j.array(j.number));
+
+async function loadUploadedTimestamps(file: File): Promise<number[]> {
+  const { value: timestamps, errors } = validateTimestamps(
+    JSON.parse(await file.text()),
+  );
+  if (errors) throw new Error("expected an array of numbers");
   return timestamps.sort((a, b) => a - b);
 }
 
-const bar = (x, y, width) => `M${x} ${y}h${width}v${barHeight}h-${width}z`;
+const bar = (x: number, y: number, width: number) =>
+  `M${x} ${y}h${width}v${barHeight}h-${width}z`;
 
-function activityLayers(timestamps, days, months) {
+function activityLayers(
+  timestamps: number[],
+  days: number,
+  months: Month[],
+): string[] {
   const counts = new Uint32Array(days * binsPerDay);
   for (const timestamp of timestamps) {
     if (timestamp >= start) counts[Math.floor((timestamp - start) / binSize)]++;
@@ -66,7 +94,7 @@ function activityLayers(timestamps, days, months) {
   const maxCount = counts.reduce((a, b) => Math.max(a, b));
 
   return months.map((month) => {
-    const runsByCount = new Map();
+    const runsByCount = new Map<number, string[]>();
     for (let row = month.row; row < month.row + month.days; row++) {
       const bins = counts.subarray(
         row * binsPerDay,
@@ -92,9 +120,13 @@ function activityLayers(timestamps, days, months) {
   });
 }
 
-function sleepLayers(timestamps, days, months) {
+function sleepLayers(
+  timestamps: number[],
+  days: number,
+  months: Month[],
+): string[] {
   const [minSleep, maxSleep] = sleepRange;
-  const bars = Array.from({ length: days }, () => []);
+  const bars = Array.from({ length: days }, (): string[] => []);
   for (let i = 1; i < timestamps.length; i++) {
     const [asleep, awake] = [timestamps[i - 1], timestamps[i]];
     const duration = awake - asleep;
@@ -126,8 +158,8 @@ function sleepLayers(timestamps, days, months) {
   );
 }
 
-function firstsOfMonths(days) {
-  const rows = [];
+function firstsOfMonths(days: number): MonthStart[] {
+  const rows: MonthStart[] = [];
   for (let row = 0; row < days; row++) {
     const date = new Date(start + row * day);
     if (date.getUTCDate() === 1) rows.push({ row, date });
@@ -135,7 +167,7 @@ function firstsOfMonths(days) {
   return rows;
 }
 
-function gridLayer(month, days) {
+function gridLayer(month: Month, days: number): string {
   const top = month.row * rowHeight;
   const height = month.days * rowHeight;
   let lines = `M0 ${top}h${binsPerRow}`;
@@ -149,7 +181,7 @@ function gridLayer(month, days) {
     ${month.row + month.days === days ? `<rect x="${binsPerDay}" y="${days * rowHeight - rowHeight}" width="${binsPerRow - binsPerDay}" height="${rowHeight}" fill="var(--fg-col-mute)" fill-opacity="0.3"/>` : ""}`;
 }
 
-function monthLabels(days) {
+function monthLabels(days: number): string {
   let labels = "";
   for (const { row, date } of firstsOfMonths(days)) {
     const weight = date.getUTCMonth() === 0 ? ' font-weight="700"' : "";
@@ -158,7 +190,7 @@ function monthLabels(days) {
   return labels;
 }
 
-function hourLabels(plotWidth) {
+function hourLabels(plotWidth: number): string {
   const hours = rowSpan / hour;
   // two-digit labels need ≈18px each
   const every = Math.ceil((18 * hours) / plotWidth);
@@ -169,13 +201,13 @@ function hourLabels(plotWidth) {
   return labels;
 }
 
-function render(timestamps) {
+function render(timestamps: number[]): Graph {
   const latest = timestamps.at(-1);
   if (latest === undefined) throw new Error("no activity to graph");
   start = Date.UTC(new Date(timestamps[0]).getUTCFullYear(), 0, 1);
   const days = Math.floor((latest - start) / day) + 1;
   const plotHeight = days * rowHeight;
-  const months = firstsOfMonths(days).map((month, index, months) => ({
+  const months: Month[] = firstsOfMonths(days).map((month, index, months) => ({
     ...month,
     days: (months[index + 1]?.row ?? days) - month.row,
   }));
@@ -211,8 +243,8 @@ function render(timestamps) {
       <span><i class="actogram-sleep"></i>possible sleep</span>
     </figcaption>`;
 
-  const scroller = figure.querySelector(".actogram-scroller");
-  const xAxis = figure.querySelector(".actogram-x-axis");
+  const scroller = figure.querySelector<HTMLElement>(".actogram-scroller")!;
+  const xAxis = figure.querySelector<SVGSVGElement>(".actogram-x-axis")!;
   const resizeObserver = new ResizeObserver(() => {
     const available = scroller.clientWidth - axisWidth - plotOverhang * 2;
     const plotWidth = Math.max(binsPerRow * minBinWidth, available);
@@ -220,7 +252,7 @@ function render(timestamps) {
       "--actogram-width",
       `${plotWidth + plotOverhang * 2}px`,
     );
-    xAxis.setAttribute("width", plotWidth + plotOverhang * 2);
+    xAxis.setAttribute("width", `${plotWidth + plotOverhang * 2}`);
     xAxis.setAttribute(
       "viewBox",
       `${-plotOverhang} 0 ${plotWidth + plotOverhang * 2} ${axisHeight}`,
@@ -229,15 +261,16 @@ function render(timestamps) {
   });
   resizeObserver.observe(scroller);
 
-  return { figure, resizeObserver };
+  return { figure, scroller, resizeObserver };
 }
 
-const graphContainer = document.querySelector("#non24swd-graph");
-const loadButton = graphContainer.querySelector("button");
-const fileInput = graphContainer.querySelector('input[type="file"]');
-let graph;
+const graphContainer = document.querySelector<HTMLElement>("#non24swd-graph")!;
+const loadButton = graphContainer.querySelector("button")!;
+const fileInput =
+  graphContainer.querySelector<HTMLInputElement>('input[type="file"]')!;
+let graph: Graph | undefined;
 
-async function showGraph(load, scrollDate) {
+async function showGraph(load: () => Promise<number[]>, scrollDate?: number) {
   loadObserver.disconnect();
   loadButton.hidden = false;
   loadButton.disabled = true;
@@ -250,12 +283,11 @@ async function showGraph(load, scrollDate) {
     graph?.resizeObserver.disconnect();
     graph?.figure.remove();
     graph = nextGraph;
-    const { figure } = graph;
+    const { figure, scroller } = graph;
     loadButton.before(figure);
     loadButton.hidden = true;
     if (scrollDate !== undefined)
-      figure.querySelector(".actogram-scroller").scrollTop =
-        ((scrollDate - start) / day) * rowHeight;
+      scroller.scrollTop = ((scrollDate - start) / day) * rowHeight;
   } catch (error) {
     console.error(error);
     loadButton.textContent = "try again";
@@ -272,7 +304,7 @@ loadButton.addEventListener("click", () => {
 });
 
 fileInput.addEventListener("change", () => {
-  const file = fileInput.files[0];
+  const file = fileInput.files?.[0];
   if (file) showGraph(() => loadUploadedTimestamps(file));
 });
 

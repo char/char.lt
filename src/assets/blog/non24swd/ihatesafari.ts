@@ -2,7 +2,7 @@ if (!ReadableStream.prototype[Symbol.asyncIterator]) {
   Object.defineProperty(ReadableStream.prototype, Symbol.asyncIterator, {
     configurable: true,
     writable: true,
-    async *value() {
+    async *value(this: ReadableStream) {
       const reader = this.getReader();
       try {
         while (true) {
