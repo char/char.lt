@@ -80,7 +80,7 @@ export const loadPages = async (): Promise<Page[]> => {
       validatePage,
       frontmatter,
     );
-    pages.push({ title, url, content: await renderMarkdown(source) });
+    pages.push({ title, url, content: await renderMarkdown(source, path) });
   }
   return pages;
 };
@@ -111,7 +111,7 @@ export const loadPosts = async (): Promise<Post[]> => {
       stylesheets: meta.stylesheets ?? [],
       featured: meta.featured ?? false,
       unlisted: meta.unlisted ?? false,
-      content: await renderMarkdown(source),
+      content: await renderMarkdown(source, path),
     });
   }
   return posts.sort((a, b) => b.date.getTime() - a.date.getTime());

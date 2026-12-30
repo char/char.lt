@@ -1,7 +1,11 @@
+import { readTextFile } from "avril:fs";
+import { dirname, resolve, sep } from "avril:path";
 import katex from "katex";
 import MarkdownIt, { type StateCore, type Token } from "markdown-it";
 import anchor from "markdown-it-anchor";
 import footnote from "markdown-it-footnote";
+import { h } from "preact";
+import { renderToString } from "preact-render-to-string";
 import { ansiToHtml } from "./ansi.ts";
 import { highlight } from "./highlight.ts";
 
@@ -10,6 +14,54 @@ md.disable("code"); // no indented code blocks
 md.linkify.set({ fuzzyLink: false, fuzzyEmail: false });
 md.use(anchor, { level: 2 });
 md.use(footnote);
+
+// A standalone custom element would otherwise be wrapped in a paragraph.
+md.block.ruler.before(
+  "html_block",
+  "char-include",
+  (state, line, _, silent) => {
+    const start = state.bMarks[line] + state.tShift[line];
+    const tag = state.src.slice(start, state.eMarks[line]);
+    const match =
+      /^<char-include\s+src=(["'])([^"'<>]+)\1\s*>\s*<\/char-include>\s*$/.exec(
+        tag,
+      );
+    if (!match) return false;
+    if (silent) return true;
+
+    const token = state.push("char-include", "", 0);
+    token.content = match[2];
+    state.line = line + 1;
+    return true;
+  },
+  { alt: ["paragraph"] },
+);
+
+const expandIncludes = async (tokens: Token[], path: string) => {
+  for (const token of tokens) {
+    if (token.type !== "char-include") continue;
+    const src = token.content;
+    const file = resolve(dirname(path), src);
+    if (!file.startsWith(resolve("src") + sep))
+      throw new Error(`${path}: include outside src/: ${src}`);
+
+    try {
+      if (file.endsWith(".html")) {
+        token.content = await readTextFile(file);
+      } else if (file.endsWith(".tsx")) {
+        const { default: Component } = await import(file);
+        if (typeof Component !== "function")
+          throw new Error("expected a default component export");
+        token.content = renderToString(h(Component, {}));
+      } else {
+        throw new Error("expected an .html or .tsx file");
+      }
+    } catch (cause) {
+      throw new Error(`${path}: cannot include ${src}: ${cause}`, { cause });
+    }
+    token.type = "html_block";
+  }
+};
 
 const languageOf = (fence: Token) => fence.info.trim().split(/\s+/)[0];
 
@@ -78,9 +130,13 @@ export interface Rendered {
   footnotes?: string;
 }
 
-export const renderMarkdown = async (source: string): Promise<Rendered> => {
+export const renderMarkdown = async (
+  source: string,
+  path: string,
+): Promise<Rendered> => {
   const env = {};
   const tokens = md.parse(source, env);
+  await expandIncludes(tokens, path);
   const render = (tokens: Token[]) =>
     md.renderer.render(tokens, md.options, env);
 

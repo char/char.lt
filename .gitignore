@@ -2,3 +2,7 @@
 /misc
 /.dist
 /vendor
+/src/blog/*-predraft-*.md
+/src/blog/predraft-*/
+/src/css/blog/predraft-*.css
+/src/assets/blog/predraft-*/
