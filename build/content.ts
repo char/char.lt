@@ -36,7 +36,11 @@ export interface Post {
   stylesheets: string[];
   featured: boolean;
   unlisted: boolean;
-  content: Rendered;
+}
+
+export interface PostSource extends Post {
+  path: string;
+  source: string;
 }
 
 async function* readMarkdown(directory: string) {
@@ -86,8 +90,8 @@ export const loadPages = async (): Promise<Page[]> => {
 };
 
 /** every non-draft blog post, newest first */
-export const loadPosts = async (): Promise<Post[]> => {
-  const posts: Post[] = [];
+export const loadPosts = async (): Promise<PostSource[]> => {
+  const posts: PostSource[] = [];
   for await (const { path, name, frontmatter, source } of readMarkdown(
     "src/blog",
   )) {
@@ -111,7 +115,8 @@ export const loadPosts = async (): Promise<Post[]> => {
       stylesheets: meta.stylesheets ?? [],
       featured: meta.featured ?? false,
       unlisted: meta.unlisted ?? false,
-      content: await renderMarkdown(source, path),
+      path,
+      source,
     });
   }
   return posts.sort((a, b) => b.date.getTime() - a.date.getTime());

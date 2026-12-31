@@ -13,13 +13,15 @@ const absolutizeLinks = (html: string, base: string) =>
     (_, attr, url) => ` ${attr}="${new URL(url, base).href}"`,
   );
 
-const toItem = (post: Post) => {
+export type FeedPost = Post & { plain: string };
+
+const toItem = (post: FeedPost) => {
   const url = absolute(post.url);
   return {
     url,
     title: post.title,
     date: post.date,
-    html: absolutizeLinks(post.content.plain, url),
+    html: absolutizeLinks(post.plain, url),
   };
 };
 
@@ -29,7 +31,7 @@ const cdata = (text: string) =>
   `<![CDATA[${text.replaceAll("]]>", "]]]]><![CDATA[>")}]]>`;
 
 export const renderRss = (
-  posts: Post[],
+  posts: FeedPost[],
 ) => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
@@ -54,7 +56,7 @@ ${posts
 </rss>
 `;
 
-export const renderJsonFeed = (posts: Post[]) =>
+export const renderJsonFeed = (posts: FeedPost[]) =>
   JSON.stringify({
     version: "https://jsonfeed.org/version/1.1",
     title,

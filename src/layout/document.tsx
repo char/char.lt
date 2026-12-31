@@ -9,6 +9,8 @@ export interface DocumentProps {
   children: ComponentChildren;
 }
 
+export const baseStylesheets = ["/css/iocgn-mono.css", "/css/styles.css"];
+
 export const Document = ({
   title = "",
   description,
@@ -32,11 +34,9 @@ export const Document = ({
         type="font/woff2"
         crossorigin=""
       />
-      {["/css/iocgn-mono.css", "/css/styles.css", ...stylesheets].map(
-        (href) => (
-          <Stylesheet href={href} />
-        ),
-      )}
+      {[...baseStylesheets, ...stylesheets].map((href) => (
+        <Stylesheet href={href} />
+      ))}
       {head}
     </head>
     <body>

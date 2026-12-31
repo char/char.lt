@@ -6,8 +6,11 @@ import * as html from "prettier/plugins/html";
 import { format } from "prettier/standalone";
 import { outDir } from "./out-dir.ts";
 
+export const pagePath = (url: string) =>
+  join(outDir, url.endsWith("/") ? `${url}index.html` : url);
+
 export const writePage = async (url: string, page: VNode) => {
-  const path = join(outDir, url.endsWith("/") ? `${url}index.html` : url);
+  const path = pagePath(url);
   await mkdirs(dirname(path));
   await writeTextFile(
     path,

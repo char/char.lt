@@ -37,13 +37,26 @@ md.block.ruler.before(
   { alt: ["paragraph"] },
 );
 
+const resolveInclude = (path: string, src: string) => {
+  const file = resolve(dirname(path), src);
+  if (!file.startsWith(resolve("src") + sep))
+    throw new Error(`${path}: include outside src/: ${src}`);
+  return file;
+};
+
+export const markdownIncludes = (source: string, path: string) =>
+  source.includes("<char-include")
+    ? md
+        .parse(source, {})
+        .filter((token) => token.type === "char-include")
+        .map((token) => resolveInclude(path, token.content))
+    : [];
+
 const expandIncludes = async (tokens: Token[], path: string) => {
   for (const token of tokens) {
     if (token.type !== "char-include") continue;
     const src = token.content;
-    const file = resolve(dirname(path), src);
-    if (!file.startsWith(resolve("src") + sep))
-      throw new Error(`${path}: include outside src/: ${src}`);
+    const file = resolveInclude(path, src);
 
     try {
       if (file.endsWith(".html")) {
