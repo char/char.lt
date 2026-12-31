@@ -1,0 +1,44 @@
+<figure class="mlp" id="selector">
+<div class="controls">
+<label hidden>a <input type="range" min="0" max="1" step="0.01" value="0.8" id="select-a"><output for="select-a"></output></label>
+<label hidden>b <input type="range" min="0" max="1" step="0.01" value="0.3" id="select-b"><output for="select-b"></output></label>
+</div>
+<label><input type="checkbox" id="control-bit" checked> c = <span class="when-a">1</span><span class="when-b">0</span></label>
+<svg width="412" viewBox="0 0 412 272" role="img" aria-label="Two ReLU switches feed a sum. When c is 1, the top switch passes a. When c is 0, the bottom switch passes b.">
+  <path class="input-a" d="M36 50H205"/>
+  <path class="input-b" d="M36 222H205"/>
+  <path class="positive-control" d="M36 136L205 50"/>
+  <path class="negative-control negative" d="M36 136L205 222"/>
+  <path class="route-a" d="M205 50L378 136"/>
+  <path class="route-b" d="M205 222L378 136"/>
+  <text x="36" y="13">a</text>
+  <text x="36" y="100">c</text>
+  <text x="36" y="258">b</text>
+  <text x="205" y="13">a′ = ReLU(a + c − 1)</text>
+  <text x="205" y="258">b′ = ReLU(b − c)</text>
+  <text x="378" y="100">a′ + b′</text>
+  <text x="118" y="78">+1</text>
+  <text x="118" y="192">−1</text>
+  <g class="input-a" transform="translate(36 50)">
+    <circle r="23"/><text data-value="a">0.8</text>
+  </g>
+  <g class="input-b" transform="translate(36 222)">
+    <circle r="23"/><text data-value="b">0.3</text>
+  </g>
+  <g class="positive-control" transform="translate(36 136)">
+    <circle r="23"/><text class="when-a">1</text><text class="when-b">0</text>
+  </g>
+  <g class="route-a" transform="translate(205 50)">
+    <circle r="23"/><text class="when-a" data-value="a">0.8</text><text class="when-b">0</text>
+  </g>
+  <g class="route-b" transform="translate(205 222)">
+    <circle r="23"/><text class="when-a">0</text><text class="when-b" data-value="b">0.3</text>
+  </g>
+  <g transform="translate(378 136)">
+    <circle class="when-a route-a" r="23"/><circle class="when-b route-b" r="23"/>
+    <text class="when-a" data-value="a">0.8</text><text class="when-b" data-value="b">0.3</text>
+  </g>
+</svg>
+<figcaption>we can "select" between two continuous neurons via a discrete switch</figcaption>
+</figure>
+<script type="module" src="/assets/blog/on-weight-space-programming/selector.js"></script>

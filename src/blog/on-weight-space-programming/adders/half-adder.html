@@ -1,0 +1,65 @@
+<figure class="mlp" id="adder">
+<div class="columns">
+<span>a</span>
+<label><input type="checkbox" id="bit-a" aria-label="a" checked></label>
+<span>b</span>
+<label><input type="checkbox" id="bit-b" aria-label="b" checked></label>
+</div>
+<svg width="416" viewBox="0 0 416 285" role="img" aria-label="A half adder. The two upper neurons feed the sum bit. The bottom neuron computes the carry bit.">
+  <path class="a" d="M32 81L204 44M32 81L204 236"/>
+  <path class="a negative" d="M32 81L204 140"/>
+  <path class="b" d="M32 198L204 140M32 198L204 236"/>
+  <path class="b negative" d="M32 198L204 44"/>
+  <path class="top" d="M204 44L384 92"/>
+  <path class="middle" d="M204 140L384 92"/>
+  <path class="carry" d="M204 236H384"/>
+  <g transform="translate(32 81)" class="bit a">
+    <circle r="18"/>
+    <text class="zero" x="0" y="0">0</text>
+    <text x="0" y="0" class="one">1</text>
+  </g>
+  <text x="32" y="50">a</text>
+  <g transform="translate(32 198)" class="bit b">
+    <circle r="18"/>
+    <text class="zero" x="0" y="0">0</text>
+    <text x="0" y="0" class="one">1</text>
+  </g>
+  <text x="32" y="230">b</text>
+  <g transform="translate(204 44)" class="bit top">
+    <circle r="18"/>
+    <text class="zero" x="0" y="0">0</text>
+    <text x="0" y="0" class="one">1</text>
+  </g>
+  <text x="204" y="12">ReLU(a − b)</text>
+  <g transform="translate(204 140)" class="bit middle">
+    <circle r="18"/>
+    <text class="zero" x="0" y="0">0</text>
+    <text x="0" y="0" class="one">1</text>
+  </g>
+  <text x="204" y="108">ReLU(b − a)</text>
+  <g transform="translate(204 236)" class="bit carry">
+    <circle r="18"/>
+    <text class="zero" x="0" y="0">0</text>
+    <text x="0" y="0" class="one">1</text>
+  </g>
+  <text x="204" y="268">ReLU(a + b − 1)</text>
+  <g transform="translate(384 92)" class="bit sum">
+    <circle r="18"/>
+    <text class="zero" x="0" y="0">0</text>
+    <text x="0" y="0" class="one">1</text>
+  </g>
+  <text x="384" y="60">sum</text>
+  <g transform="translate(384 236)" class="bit carry">
+    <circle r="18"/>
+    <text class="zero" x="0" y="0">0</text>
+    <text x="0" y="0" class="one">1</text>
+  </g>
+  <text x="384" y="268">carry</text>
+</svg>
+<div class="weights" role="group" aria-label="highlight edges">
+<button type="button" class="positive">+1</button>
+<button type="button" class="negative">−1</button>
+<span class="inactive">inactive</span>
+</div>
+<output><span class="none">0 + 0 = 00</span><span class="top">1 + 0 = 01</span><span class="middle">0 + 1 = 01</span><span class="carry">1 + 1 = 10</span></output>
+</figure>

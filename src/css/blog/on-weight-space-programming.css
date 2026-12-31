@@ -1,0 +1,786 @@
+.mlp {
+  --active: var(--accent-col);
+  --negative-weight: #83e4ef;
+  & .negative {
+    --active: var(--negative-weight);
+  }
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--bg-col-2);
+  border: 1px solid var(--accent-col-mute-2);
+  border-radius: .75rem;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+
+  & .controls,
+  & .choices,
+  & label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .35rem 1rem;
+  }
+  & .choices {
+    column-gap: .65rem;
+  }
+  & label {
+    gap: .25rem;
+    cursor: pointer;
+    padding-block: .35rem;
+  }
+  & input {
+    accent-color: var(--accent-col);
+    margin: 0;
+    width: 1em;
+    height: 1em;
+    cursor: pointer;
+  }
+  & input:focus-visible {
+    outline: 2px solid var(--accent-col);
+    outline-offset: 3px;
+  }
+  & output,
+  & label:has(:checked) {
+    color: var(--accent-col);
+  }
+  & .paired {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    align-items: center;
+    gap: .5rem;
+  }
+  & svg {
+    display: block;
+    margin: .75rem auto;
+    max-width: 100%;
+    fill: none;
+    stroke: var(--fg-col-mute);
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke-width: 1.5;
+  }
+  & text {
+    font-size: 14px;
+    text-anchor: middle;
+    dominant-baseline: central;
+    fill: var(--fg-col);
+    stroke: none;
+  }
+  & circle {
+    fill: var(--bg-col-2);
+  }
+  & .grid {
+    opacity: .2;
+    stroke-width: 1;
+  }
+  & .guide {
+    stroke-dasharray: 4 5;
+  }
+  & .term {
+    stroke: var(--accent-col);
+    opacity: .45;
+  }
+  & .curve {
+    stroke: var(--accent-col);
+    stroke-width: 3;
+  }
+  & .dot {
+    fill: var(--accent-col);
+    stroke: var(--bg-col-2);
+  }
+  & figcaption {
+    color: var(--fg-col-mute);
+    font-size: .85rem;
+    text-align: center;
+  }
+
+  & .on {
+    stroke: var(--active);
+    stroke-width: 2.5;
+    & text {
+      fill: var(--accent-col);
+    }
+  }
+}
+
+#adder,
+#ripple {
+  & .weights {
+    display: flex;
+    justify-content: center;
+    gap: .35rem;
+    margin-block: .5rem;
+    font-size: .85rem;
+    & > * {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .35rem .4rem;
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      border-radius: .3rem;
+    }
+    & button {
+      cursor: pointer;
+      &:is(:hover, :focus-visible) {
+        background: var(--bg-col-3);
+        outline: 1px solid var(--active);
+      }
+    }
+    & > *::before {
+      content: "";
+      width: 1.4rem;
+      border-top: 2px solid var(--active);
+    }
+    & .inactive {
+      --active: var(--fg-col-mute);
+    }
+  }
+  &:has(.weights .positive:is(:hover, :focus-visible)) {
+    & path.negative {
+      opacity: .15;
+    }
+    & path:not(.negative) {
+      stroke: var(--active);
+      stroke-width: 2.5;
+    }
+    & .overflow::before {
+      color: var(--active);
+    }
+  }
+  &:has(.weights .negative:is(:hover, :focus-visible)) {
+    & path:not(.negative),
+    & .overflow::before {
+      opacity: .15;
+    }
+    & path.negative {
+      stroke: var(--active);
+      stroke-width: 2.5;
+    }
+  }
+  & .columns {
+    display: grid;
+    max-width: 38rem;
+    margin: auto;
+    justify-items: center;
+    align-items: center;
+    font-size: 1.1rem;
+  }
+  & .columns label {
+    position: relative;
+    width: 2.2rem;
+    height: 2.2rem;
+    padding: 0;
+    margin-bottom: .45rem;
+    border: 1px solid var(--fg-col-mute);
+    border-radius: .4rem;
+    &:has(:checked) {
+      border-color: var(--accent-col);
+      background: var(--accent-col-mute-2);
+    }
+    &:has(:focus-visible) {
+      outline: 2px solid var(--accent-col);
+      outline-offset: 2px;
+    }
+    &:hover {
+      border-color: var(--fg-col);
+    }
+    & input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+    }
+    &::after {
+      content: '0' / '';
+    }
+    &:has(:checked)::after {
+      content: '1' / '';
+    }
+  }
+}
+
+#adder {
+  & .columns {
+    grid-template-columns: repeat(2, auto auto);
+    justify-content: center;
+    column-gap: 1rem;
+  }
+  & output {
+    display: block;
+    text-align: center;
+  }
+  & .one,
+  & output span {
+    display: none;
+  }
+  &:has(#bit-a:checked) .a,
+  &:has(#bit-b:checked) .b,
+  &:has(#bit-a:checked):has(#bit-b:not(:checked)) :is(.top, .sum),
+  &:has(#bit-a:not(:checked)):has(#bit-b:checked) :is(.middle, .sum),
+  &:has(#bit-a:checked):has(#bit-b:checked) .carry,
+  &:has(#bit-a:not(:checked)):has(#bit-b:not(:checked)) .none {
+    stroke: var(--active);
+    stroke-width: 2.5;
+    & text {
+      fill: var(--accent-col);
+    }
+    & .zero {
+      display: none;
+    }
+    & .one,
+    &:is(span) {
+      display: inline;
+    }
+  }
+}
+
+#ripple {
+  container-type: inline-size;
+  &:not(:has(#ripple-neurons:checked)) .weights {
+    visibility: hidden;
+  }
+  &:has(#ripple-neurons:checked) .gate-network,
+  &:not(:has(#ripple-neurons:checked)) .network {
+    display: none;
+  }
+  &:has(#a0:checked) {
+    --a0: 1;
+  }
+  &:has(#a1:checked) {
+    --a1: 1;
+  }
+  &:has(#a2:checked) {
+    --a2: 1;
+  }
+  &:has(#a3:checked) {
+    --a3: 1;
+  }
+  &:has(#b0:checked) {
+    --b0: 1;
+  }
+  &:has(#b1:checked) {
+    --b1: 1;
+  }
+  &:has(#b2:checked) {
+    --b2: 1;
+  }
+  &:has(#b3:checked) {
+    --b3: 1;
+  }
+
+  /* Each column carries when either half adder carries. */
+  --pair0: calc(var(--a0, 0) + var(--b0, 0));
+  --c1: clamp(0, var(--pair0) - 1, 1);
+  --pair1: calc(var(--a1, 0) + var(--b1, 0));
+  --c2: clamp(0, var(--pair1) + var(--c1) - 1, 1);
+  --pair2: calc(var(--a2, 0) + var(--b2, 0));
+  --c3: clamp(0, var(--pair2) + var(--c2) - 1, 1);
+  --pair3: calc(var(--a3, 0) + var(--b3, 0));
+  --c4: clamp(0, var(--pair3) + var(--c3) - 1, 1);
+
+  & .circuit-view {
+    margin-block: .35rem;
+  }
+  & .circuit {
+    padding-block: .35rem;
+  }
+  & .circuit .columns {
+    min-width: 35rem;
+  }
+  & .overflow {
+    --value: var(--bit);
+    --signal: color-mix(in srgb, var(--accent-col) calc(100% * var(--bit)), var(--fg-col-mute));
+    width: 100%;
+    position: relative;
+    align-self: stretch;
+    &::before {
+      content: '';
+      position: absolute;
+      top: 82%;
+      bottom: 5%;
+      left: 50%;
+      right: 0;
+      border-top: 2px solid var(--signal);
+      border-left: 2px solid var(--signal);
+      border-top-left-radius: .4rem;
+      margin: -1px 0 0 -1px;
+    }
+  }
+  &:has(#ripple-neurons:checked) .overflow::before {
+    top: 79.7%;
+  }
+  & .network,
+  & .gate-network {
+    width: 100%;
+    position: relative;
+    font-size: .8rem;
+  }
+  & .circuit svg {
+    aspect-ratio: 160 / 400;
+    margin: 0;
+    width: 100%;
+    overflow: visible;
+  }
+  & .circuit path {
+    stroke: var(--signal);
+    stroke-width: 2;
+  }
+  & .gate-network {
+    & .gate-symbol {
+      stroke: color-mix(in srgb, var(--signal), var(--fg-col) 35%);
+      fill: color-mix(in srgb, var(--signal) 12%, var(--bg-col-2));
+    }
+    & .gate-curve {
+      fill: none;
+    }
+    & text {
+      font-size: 11px;
+    }
+    & > text {
+      font-size: 14px;
+    }
+    & .gate-junction {
+      fill: var(--signal);
+      stroke: none;
+    }
+  }
+  & .network span,
+  & .sum-value {
+    position: absolute;
+    translate: -50% -50%;
+    background: var(--bg-col-2);
+    color: var(--signal);
+    display: grid;
+    place-items: center;
+    &::after {
+      counter-reset: value var(--value);
+      content: counter(value);
+    }
+  }
+  & .network span {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1.5px solid;
+    border-radius: 50%;
+    cursor: help;
+  }
+  & .sum-value {
+    left: 50%;
+    top: 95%;
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 1.5px solid;
+    border-radius: .4rem;
+    font-size: 1.1rem;
+    font-weight: 400;
+  }
+
+  @container (width < 35rem) {
+    & .circuit {
+      overflow-x: auto;
+      padding-bottom: 2rem;
+    }
+  }
+
+  /* Each row of three ReLUs shares a pair of inputs. */
+  & .network:has(span:is(.first-and, .first-left, .first-right):hover) span:is(.from-a, .from-b),
+  & .network:has(span:is(.second-and, .second-left, .second-right):hover) span.partial,
+  & .network:has(span.partial:hover) span:is(.first-left, .first-right),
+  & .network:has(span.result:hover) span:is(.second-left, .second-right),
+  & .network:has(span.outgoing:hover) span:is(.first-and, .second-and),
+  & .stage:has(span:is(.second-and, .second-left, .second-right):hover) + .stage :is(span.outgoing, .stage:last-child span.first-and) {
+    outline: 2px dashed var(--fg-col);
+    outline-offset: 2px;
+  }
+
+  & .network span:hover,
+  &:where(:not(:has(.network span:hover))) .network span:focus-visible {
+    z-index: 1;
+    outline: 2px solid var(--accent-col);
+    outline-offset: 2px;
+    &::before {
+      content: attr(aria-label);
+      position: absolute;
+      top: calc(100% + .45rem);
+      left: 50%;
+      translate: -50% 0;
+      white-space: pre;
+      text-align: end;
+      padding: .3rem .55rem;
+      border-radius: .35rem;
+      color: var(--fg-col);
+      background: var(--bg-col-3);
+      border: 1px solid var(--accent-col-mute-1);
+      pointer-events: none;
+    }
+  }
+  & .overflow + .stage .network span::before {
+    left: 0;
+    translate: none;
+  }
+  & .stage + .stage .network span.outgoing {
+    left: 0;
+    top: 40.91%;
+    &::before {
+      left: auto;
+      right: 0;
+      translate: none;
+    }
+  }
+  & .stage:last-child {
+    --bit: var(--partial);
+    --carry: var(--first);
+    & span.partial {
+      left: 50%;
+    }
+  }
+  & .stage:last-child .network span::before {
+    left: auto;
+    right: 0;
+    translate: none;
+  }
+  & .columns {
+    grid-template-columns: .6fr repeat(4, 1fr);
+  }
+  & .stage {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    width: 100%;
+    --left: max(0, var(--a) - var(--b));
+    --right: max(0, var(--b) - var(--a));
+    --partial: calc(var(--left) + var(--right));
+    --first: max(0, var(--a) + var(--b) - 1);
+    --second: max(0, var(--partial) + var(--in) - 1);
+    --carry: calc(var(--first) + var(--second));
+    --high: max(0, var(--partial) - var(--in));
+    --low: max(0, var(--in) - var(--partial));
+    --bit: calc(var(--high) + var(--low));
+
+    & :is(.network :is(path, span), .gate-network :is(path, circle), .sum-value) {
+      --signal: color-mix(in srgb, var(--active) calc(100% * var(--value)), var(--fg-col-mute));
+    }
+    & .from-a {
+      --value: var(--a);
+    }
+    & .from-b {
+      --value: var(--b);
+    }
+    & .first-and {
+      --value: var(--first);
+    }
+    & .first-left {
+      --value: var(--left);
+    }
+    & .first-right {
+      --value: var(--right);
+    }
+    & .partial {
+      --value: var(--partial);
+      left: 43.75%;
+      top: 37.27%;
+    }
+    & path.incoming {
+      --value: var(--in);
+    }
+    & .second-and {
+      --value: var(--second);
+    }
+    & .second-left {
+      --value: var(--high);
+    }
+    & .second-right {
+      --value: var(--low);
+    }
+    & .outgoing {
+      --value: var(--carry);
+      left: 18.75%;
+      top: 79.7%;
+    }
+    & .result {
+      --value: var(--bit);
+    }
+    & span.result {
+      left: 50%;
+      top: 79.7%;
+    }
+    & :is(.first-and, .first-left, .first-right) {
+      top: 20.3%;
+    }
+    & :is(.second-and, .second-left, .second-right) {
+      top: 60%;
+    }
+    & :is(.first-and, .second-and) {
+      left: 18.75%;
+    }
+    & :is(.first-left, .second-left) {
+      left: 50%;
+    }
+    & :is(.first-right, .second-right) {
+      left: 81.25%;
+    }
+  }
+  & output {
+    display: block;
+    text-align: center;
+    margin: .75rem 0;
+    --a: calc(8 * var(--a3, 0) + 4 * var(--a2, 0) + 2 * var(--a1, 0) + var(--a0, 0));
+    --b: calc(8 * var(--b3, 0) + 4 * var(--b2, 0) + 2 * var(--b1, 0) + var(--b0, 0));
+    counter-reset: a var(--a) b var(--b) sum calc(var(--a) + var(--b));
+    &::after {
+      content: counter(a) ' + ' counter(b) ' = ' counter(sum);
+    }
+  }
+}
+
+#selector {
+  &:has(:checked) .when-b,
+  &:not(:has(:checked)) .when-a {
+    display: none;
+  }
+
+  &:not(.zero-a) .input-a,
+  &:not(.zero-b) .input-b,
+  &:has(:checked) .positive-control,
+  &:has(:checked) .negative-control,
+  &:has(:checked):not(.zero-a) .route-a,
+  &:not(:has(:checked)):not(.zero-b) .route-b {
+    stroke: var(--active);
+    stroke-width: 2.5;
+  }
+}
+
+#neuron,
+#pulse,
+#routing,
+#selector,
+#two-neurons,
+#approximation {
+  & label[hidden] {
+    display: none;
+  }
+  & label:has(input[type=range]) {
+    flex: 1 1 13rem;
+    gap: .5rem;
+    flex-wrap: nowrap;
+  }
+  & input[type=range] {
+    flex: 1;
+    min-width: 4rem;
+  }
+  & output {
+    min-width: 6ch;
+    text-align: right;
+  }
+}
+
+#neuron {
+  --weight: 1;
+  --bias: 0;
+  &:has([name=bias][value='-1']:checked) {
+    --bias: -1;
+  }
+  &:has([name=weight][value='-1']:checked) {
+    --weight: -1;
+  }
+  &:has([name=weight][value='-1']:checked) .input-weight,
+  &.falling .input-weight {
+    --active: var(--negative-weight);
+  }
+  &:has([name=weight][value='2']:checked) {
+    --weight: 2;
+  }
+  &:has([name=bias][value='1']:checked) {
+    --bias: 1;
+  }
+
+  /* The origin is (162,112), with 65 px per input unit and 17.6 per output unit. */
+  & .slope {
+    vector-effect: non-scaling-stroke;
+    transform-origin: 162px 112px;
+    transform: matrix(1, calc(-17.6 / 65 * var(--weight)), 0, 1, 0, calc(-17.6 *
+      var(--bias)));
+  }
+  & .dot {
+    --y: calc(var(--weight) + var(--bias));
+    transform: translateY(calc(-17.6px * var(--y)));
+  }
+  &:has(#clip:checked) {
+    & .positive {
+      clip-path: url(#above-zero);
+    }
+    & .dot {
+      transform: translateY(calc(-17.6px * max(0, var(--y))));
+    }
+  }
+  & .baseline {
+    /* Fraction of [-2,2] below zero. A flat line is either entirely on or off. */
+    --fraction: clamp(0, .5 - var(--bias) / (4 * max(.001, abs(var(--weight)))), 1);
+    transform-origin: 32px 112px;
+    transform: scaleX(var(--fraction));
+  }
+  &:has([name=weight][value='-1']:checked) .baseline,
+  &.falling .baseline {
+    transform-origin: 292px 112px;
+  }
+  & #neuron-values > text {
+    font-size: 13px;
+  }
+  & #neuron-values circle {
+    r: 27px;
+  }
+  & #neuron-values g text {
+    font-size: 13px;
+  }
+  &:has([name=weight][value='-1']:checked) [data-weight]:not([data-weight='-1']),
+  &:has([name=weight][value='1']:checked) [data-weight]:not([data-weight='1']),
+  &:has([name=weight][value='2']:checked) [data-weight]:not([data-weight='2']),
+  &:has([name=bias][value='-1']:checked) [data-bias]:not([data-bias='-1']),
+  &:has([name=bias][value='0']:checked) [data-bias]:not([data-bias='0']),
+  &:has([name=bias][value='1']:checked) [data-bias]:not([data-bias='1']),
+  &:has(#clip:checked) .raw,
+  &:has(#clip:not(:checked)) .clipped {
+    display: none;
+  }
+}
+
+#approximation {
+  & .legend {
+    margin-bottom: .75rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    font-size: .85rem;
+  }
+  & .legend span {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  & .legend span::before {
+    content: "";
+    width: 1.6rem;
+    border-top: 2px dashed var(--fg-col-mute);
+  }
+  & .legend span:last-child::before {
+    border-top: 3px solid var(--accent-col);
+  }
+  & .count,
+  & .term {
+    display: none;
+  }
+  &:has([name='neurons'][value='1']:checked) .n1,
+  &:has([name='neurons'][value='2']:checked) .n2,
+  &:has([name='neurons'][value='4']:checked) .n4,
+  &:has([name='neurons'][value='8']:checked) .n8,
+  &:has(#terms:checked) .term {
+    display: inline;
+  }
+  & .sample {
+    display: none;
+  }
+  &:has([name='approximation-x'][value='0']:checked) [data-x='0'],
+  &:has([name='approximation-x'][value='1']:checked) [data-x='1'],
+  &:has([name='approximation-x'][value='2']:checked) [data-x='2'],
+  &:has([name='approximation-x'][value='3']:checked) [data-x='3'],
+  &:has([name='approximation-x'][value='4']:checked) [data-x='4'],
+  &.adjustable [data-x='3'] {
+    display: inline;
+  }
+}
+
+#pulse {
+  --k: 1;
+  &:has([name=pulse-k][value="2"]:checked) { --k: 2; }
+  &:has([name=pulse-k][value="4"]:checked) { --k: 4; }
+  &:has([name=pulse-k][value="8"]:checked) { --k: 8; }
+  & .input, & .sample { display: none; }
+  &:has([name=pulse-x][value="0"]:checked) .input.x0,
+  &:has([name=pulse-x][value="1"]:checked) .input.x1,
+  &:has([name=pulse-x][value="2"]:checked) .input.x2,
+  &:has([name=pulse-x][value="3"]:checked) .input.x3,
+  &:has([name=pulse-x][value="4"]:checked) .input.x4,
+  &:has([name=pulse-k][value="1"]:checked) .sample.k1,
+  &:has([name=pulse-k][value="2"]:checked) .sample.k2,
+  &:has([name=pulse-k][value="4"]:checked) .sample.k4,
+  &:has([name=pulse-k][value="8"]:checked) .sample.k8,
+  &.adjustable :is(.input.x2, .sample.k1) { display: inline; }
+  & .marker {
+    fill: none;
+    stroke: var(--accent-col);
+    stroke-width: 2;
+  }
+  & svg:first-child > text {
+    paint-order: stroke;
+    stroke: var(--bg-col-2);
+    stroke-width: 5;
+  }
+  & .coefficients text {
+    fill: var(--active);
+    stroke: var(--bg-col-2);
+    stroke-width: 9;
+    paint-order: stroke;
+    font-weight: 600;
+  }
+  & .dot { stroke-width: 2; }
+  & .rise, & .fall {
+    vector-effect: non-scaling-stroke;
+    transform: scaleX(calc(1 / var(--k)));
+  }
+  & .rise { transform-origin: 93px 48px; }
+  & .fall { transform-origin: 219px 48px; }
+  & .baseline { stroke-dasharray: calc(63px - 63px / var(--k)) 63px; }
+}
+
+#routing {
+  & .live circle:not(.dot) {
+    r: 22px;
+  }
+  & .live text {
+    font-size: 13px;
+  }
+  & .sample {
+    display: none;
+  }
+  &:has([value='0.5']:checked) .s0,
+  &:has([value='1']:checked) .s1,
+  &:has([value='2']:checked) .s2,
+  &:has([value='3']:checked) .s3,
+  &:has([value='4']:checked) .s4,
+  &:has([value='5']:checked) .s5 {
+    display: inline;
+  }
+  &:has(:is([value='2'],[value='3'],[value='4'],[value='5']):checked) .first,
+  &:has(:is([value='4'],[value='5']):checked) .second {
+    stroke: var(--active);
+    stroke-width: 2.5;
+    & text {
+      fill: var(--accent-col);
+    }
+  }
+}
+
+#two-neurons {
+  & fieldset {
+    min-inline-size: 0;
+    margin: .5rem 0;
+    border: 1px solid var(--fg-col-mute);
+    border-radius: .4rem;
+  }
+  &.adjustable .initial-ticks {
+    display: none;
+  }
+  & .sample {
+    display: none;
+  }
+  &:has(input[value="0.5"]:checked) [data-sample="0"],
+  &:has(input[value="2.5"]:checked) [data-sample="1"],
+  &:has(input[value="4.5"]:checked) [data-sample="2"] {
+    display: inline;
+  }
+}

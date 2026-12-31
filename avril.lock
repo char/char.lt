@@ -13,4 +13,92 @@ remote: {
     checksum: "sha256-5ceb623b4089acef229141ffb91c5de2d5c75c8409562d099701db9b2759d33b"
     url: "https://char.lt/ngx/v0.1/ngx.ts"
   }
+  "https://esm.char.lt/mira/0.1.1/avril.conf": {
+    checksum: "sha256-d9276f13c69538c64effed2483c92337e495092e311cdeabf08753f7d7e0ba0a"
+    url: "https://esm.char.lt/mira/0.1.1/avril.conf"
+  }
+  "https://esm.char.lt/mira/0.1.1/lib/schema/json-schema.ts": {
+    checksum: "sha256-47cb0c8de16b55c759f3454011ee92ae302c8b855c197ed57c0c54afe3a106d3"
+    url: "https://esm.char.lt/mira/0.1.1/lib/schema/json-schema.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/lib/schema/mod.ts": {
+    checksum: "sha256-61498c99b48142e66f60f301ef011a06c3ebf7dc9e00178bf2e517968dbcdd2f"
+    url: "https://esm.char.lt/mira/0.1.1/lib/schema/mod.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/lib/schema/schema.ts": {
+    checksum: "sha256-21ddcf714454f85f232923f0e80640d3f07f199a253277699a873beb203ac7a1"
+    url: "https://esm.char.lt/mira/0.1.1/lib/schema/schema.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/lib/schema/typescript.ts": {
+    checksum: "sha256-eddeb0b3c353413db138f84a90d30cfa5fb281ed1033a2684903221eeb3eb5f3"
+    url: "https://esm.char.lt/mira/0.1.1/lib/schema/typescript.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/lib/schema/validation.ts": {
+    checksum: "sha256-52440910c16102e2a24cdc503e49b72d26916411419138f4147ad523dfbc3608"
+    url: "https://esm.char.lt/mira/0.1.1/lib/schema/validation.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/src/codemode/mod.ts": {
+    checksum: "sha256-dd3e31acb4465cd58c7b14e5f6d21a69dbd536853747746e8a60cb53ec9e0a25"
+    url: "https://esm.char.lt/mira/0.1.1/src/codemode/mod.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/src/conversation.ts": {
+    checksum: "sha256-df7a353a06ca86c7bb0642a349856a8cb4646d909c1a2309057ca4d4a1702365"
+    url: "https://esm.char.lt/mira/0.1.1/src/conversation.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/src/extension.ts": {
+    checksum: "sha256-1ac60815631491c9e85e001cc9e9d82edd8a31b94c1eb4ad0ee9bc2f518c4a19"
+    url: "https://esm.char.lt/mira/0.1.1/src/extension.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/src/inference.ts": {
+    checksum: "sha256-f61bee1d5432fb1d7c910056090709724162198a9b20e3d24490feede73bdfab"
+    url: "https://esm.char.lt/mira/0.1.1/src/inference.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/src/mod.ts": {
+    checksum: "sha256-11cefff1921ae6cf22f2dec1a463a21d5b3c178c14bcda5a3bb1c12d704fe04a"
+    url: "https://esm.char.lt/mira/0.1.1/src/mod.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/src/operation.ts": {
+    checksum: "sha256-657424d95ce4b0e464a6c1cb0a7a993cf18384eba010e69f7befe430e4e2b278"
+    url: "https://esm.char.lt/mira/0.1.1/src/operation.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/src/providers/chat-completions.ts": {
+    checksum: "sha256-10a1a06269cdd6205d47eeaa86a865f07001a3ab9dcb028a192bd1b509bc5e05"
+    url: "https://esm.char.lt/mira/0.1.1/src/providers/chat-completions.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/src/providers/openrouter.ts": {
+    checksum: "sha256-97a9ebf0ed5588f6560620f2f340514abeb7e41499998accd4f36e1611a2bff4"
+    url: "https://esm.char.lt/mira/0.1.1/src/providers/openrouter.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/src/sandbox/avril.ts": {
+    checksum: "sha256-ef8be21dff049628bfe40983c60033747ea5e14066ee54b4e376c4f68de69704"
+    url: "https://esm.char.lt/mira/0.1.1/src/sandbox/avril.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/src/sandbox/bridge.ts": {
+    checksum: "sha256-d360c966ac37e74ac7677ce1dcd904eced461f4ce04bb446a9d0ac507fd92f6c"
+    url: "https://esm.char.lt/mira/0.1.1/src/sandbox/bridge.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/src/sandbox/browser.ts": {
+    checksum: "sha256-2689c7b923020ba45cb746befa3acb91f94b410dd381b07ec0e1b7f87b31490d"
+    url: "https://esm.char.lt/mira/0.1.1/src/sandbox/browser.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/src/sandbox/guest.js": {
+    checksum: "sha256-e32f8fa8856bb3d3c0d4ccb4653c910e624ba4397fcf49d5cdf0ac08c369ac4b"
+    url: "https://esm.char.lt/mira/0.1.1/src/sandbox/guest.js"
+  }
+  "https://esm.char.lt/mira/0.1.1/src/sandbox/lines.ts": {
+    checksum: "sha256-154d96ac3184285ccf0d6416a71a95109f5e1eb1d71c700f7ff38b37fa572706"
+    url: "https://esm.char.lt/mira/0.1.1/src/sandbox/lines.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/src/sandbox/mod.ts": {
+    checksum: "sha256-5b480ac534a407d21f50debbf978423159d8765bb600cc6869a752fa254c71de"
+    url: "https://esm.char.lt/mira/0.1.1/src/sandbox/mod.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/src/tools.ts": {
+    checksum: "sha256-78c2377bb9e7668aa5d4342a6174eea39a206ddb1187fec707bca30d2bb3843c"
+    url: "https://esm.char.lt/mira/0.1.1/src/tools.ts"
+  }
+  "https://esm.char.lt/mira/0.1.1/src/usage.ts": {
+    checksum: "sha256-1506d9ce96c6dfe0040ff3391044902a95a350deb0ad80a2fbb5b9de58a7ab7a"
+    url: "https://esm.char.lt/mira/0.1.1/src/usage.ts"
+  }
 }
