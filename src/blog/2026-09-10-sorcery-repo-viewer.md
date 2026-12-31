@@ -31,64 +31,7 @@ since browsing around history can mean many fetches to different objects (commit
 
 so, as a non-static optimization[^1], we also provide a server-side route to fetch specific git objects by a list of object IDs (`QUERY /<user>/<repo>/obj`), returning a simple binary "git object bundle" format which gets trivially parsed on the client. this alleviates the burden of navigating packfiles on the client. additionally, even for loose object repos, we can still optimize roundtrips by providing "smart fetch" modes which traverse for referenced oids for a given access pattern (e.g. traversing commit history via `commit.parent->parent->parent->…`, or accessing all blobs in the trees of a pair of commits in order to diff them).
 
-<figure class="sorcery-diagram">
-<div class="sequence-pair">
-<svg viewBox="0 0 350 356" role="img" aria-labelledby="sorcery-direct-title sorcery-direct-desc">
-  <title id="sorcery-direct-title">fetching history directly from loose git objects</title>
-  <desc id="sorcery-direct-desc">the browser fetches commit C, learns its parent B, fetches B, then learns and fetches A. each consecutive parent lookup requires another round-trip.</desc>
-  <defs>
-    <marker id="sorcery-direct-arrow" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M 1 1 L 9 6 L 1 11" />
-    </marker>
-  </defs>
-  <text class="heading" x="175" y="22">direct object fetching</text>
-  <text x="55" y="54">browser</text>
-  <text x="295" y="54">server</text>
-  <path class="lifeline" d="M 55 66 V 298 M 295 66 V 298" />
-  <g class="flow" marker-end="url(#sorcery-direct-arrow)">
-    <path d="M 55 82 L 295 98" />
-    <path d="M 295 120 L 55 136" />
-    <path d="M 55 162 L 295 178" />
-    <path d="M 295 200 L 55 216" />
-    <path d="M 55 242 L 295 258" />
-    <path d="M 295 280 L 55 296" />
-  </g>
-  <text class="code label" x="175" y="79">GET C</text>
-  <text class="label" x="175" y="118">C → parent B</text>
-  <text class="code label" x="175" y="159">GET B</text>
-  <text class="label" x="175" y="198">B → parent A</text>
-  <text class="code label" x="175" y="239">GET A</text>
-  <text class="label" x="175" y="278">A → …</text>
-  <g class="result">
-    <rect x="65" y="316" width="220" height="32" />
-    <text x="175" y="337">3 commits / 3 round-trips</text>
-  </g>
-</svg>
-<svg viewBox="0 0 350 346" role="img" aria-labelledby="sorcery-smart-title sorcery-smart-desc">
-  <title id="sorcery-smart-title">fetching the same history with optional smart fetch</title>
-  <desc id="sorcery-smart-desc">the browser requests history starting at A. the server follows parent links locally & returns A, B, and C in one round-trip.</desc>
-  <defs>
-    <marker id="sorcery-smart-arrow" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M 1 1 L 9 6 L 1 11" />
-    </marker>
-  </defs>
-  <text class="heading" x="175" y="22">smart fetch</text>
-  <text x="55" y="54">browser</text>
-  <text x="295" y="54">server</text>
-  <path class="lifeline" d="M 55 66 V 184 M 295 66 V 184" />
-  <path class="flow" d="M 55 82 L 295 98" marker-end="url(#sorcery-smart-arrow)" />
-  <text class="code label" x="175" y="79">QUERY …/obj</text>
-  <text class="label" x="175" y="120">(server follows parents)</text>
-  <path class="flow" d="M 295 166 L 55 182" marker-end="url(#sorcery-smart-arrow)" />
-  <text class="label" x="175" y="160">bundle: A + B + C</text>
-  <g class="result">
-    <rect x="65" y="202" width="220" height="32" />
-    <text x="175" y="223">3 commits / 1 round-trip</text>
-  </g>
-</svg>
-</div>
-<figcaption>round-trip reduction with the help of the server!</figcaption>
-</figure>
+<char-include src="./sorcery-repo-viewer/round-trips.html"></char-include>
 
 [^1]: `QUERY …/obj` is truly *just* an optimization - if you deploy a built sorcery site completely statically, the git client will still fall back and directly fetch and parse packfiles and loose objects, it will just be wayyyy slower with high latency.
 
@@ -104,50 +47,7 @@ historical views _do_ require JavaScript, but i'm not super into blanket js alle
 
 i still like the communal git forge!! for my personal projects, i mostly just want somewhere to push code that i can browse from my phone / link to people: i don't need collaborative features, and it's much more lightweight this way. reading my code should _never_ involve a ceremony of proof to the server that you're worthy of receiving hypertext.
 
-<figure class="sorcery-fakeshot">
-<div class="screen" role="img" aria-label="a screenshot of sorcery's commit diff view" tabindex="0">
-<div class="commit-page" aria-hidden="true">
-  <div class="repo-heading">
-    <div><div class="repo-name">char/sorcery</div><div class="muted">static-files based git repo viewer</div></div>
-    <code class="clone">git clone https://git.t4t.associates/char/sorcery</code>
-  </div>
-  <div class="muted">← close</div>
-  <div class="crumbs"><span class="link">sorcery</span><span class="muted">•</span><span><span class="muted">commit: </span>1acdf74</span><span class="link push-right">browse files</span></div>
-  <div class="subject">remove --allow-all from ngx script</div>
-  <div class="muted">idk why i was even pretending to need permissions here</div>
-  <dl class="metadata">
-    <dt>author</dt><dd><code>Charlotte Som &lt;charlotte@som.codes&gt;</code></dd>
-    <dt>date</dt><dd><code>2026-09-07 19:32 +0100</code></dd>
-    <dt>commit</dt><dd><code>1acdf74737b6ad81a929b6ab717b087033bba32f</code></dd>
-    <dt>parent</dt><dd><code class="link">f92b8f41e7dd0d095b0316ee2bd55a7cc38b5550</code></dd>
-    <dt>change-id</dt><dd><code>kzwvxtnpoysllvtzsysolnxmxxsxrtyo</code></dd>
-  </dl>
-  <div class="stats"><span class="added">+2</span><span>•</span><span class="removed">-2</span><span>•</span><span>2 changed files</span></div>
-  <div class="file-diff">
-    <div class="file-heading"><code>README.md</code><span class="added push-right">+1</span><span class="removed">-1</span><span class="link">view</span></div>
-    <div class="diff-line hunk"><span>@@ -26,7 +26,7 @@</span></div>
-    <div class="diff-line"><span>26</span><span>26</span><span></span><code>production nginx config generated via [`@char/ngx`](https://jsr.io/@char/ngx):</code></div>
-    <div class="diff-line"><span>27</span><span>27</span><span></span><code></code></div>
-    <div class="diff-line"><span>28</span><span>28</span><span></span><code>```sh</code></div>
-    <div class="diff-line del"><span>29</span><span></span><span class="removed">-</span><code>deno run -A sorcery.ngx.ts &gt; sorcery.conf</code></div>
-    <div class="diff-line add"><span></span><span>29</span><span class="added">+</span><code>deno run sorcery.ngx.ts &gt; sorcery.conf</code></div>
-    <div class="diff-line"><span>30</span><span>30</span><span></span><code>```</code></div>
-    <div class="diff-line"><span>31</span><span>31</span><span></span><code></code></div>
-    <div class="diff-line"><span>32</span><span>32</span><span></span><code>## systemd</code></div>
-  </div>
-  <div class="file-diff">
-    <div class="file-heading"><code>sorcery.ngx.ts</code><span class="added push-right">+1</span><span class="removed">-1</span><span class="link">view</span></div>
-    <div class="diff-line hunk"><span>@@ -1,4 +1,4 @@</span></div>
-    <div class="diff-line del"><span>1</span><span></span><span class="removed">-</span><code>#!/usr/bin/env -S deno run -A</code></div>
-    <div class="diff-line add"><span></span><span>1</span><span class="added">+</span><code>#!/usr/bin/env -S deno run</code></div>
-    <div class="diff-line"><span>2</span><span>2</span><span></span><code></code></div>
-    <div class="diff-line"><span>3</span><span>3</span><span></span><code><span class="keyword">import</span> ngx <span class="keyword">from</span> <span class="string">"jsr:@char/ngx@0.2"</span>;</code></div>
-    <div class="diff-line"><span>4</span><span>4</span><span></span><code></code></div>
-  </div>
-</div>
-</div>
-<figcaption><a href="https://git.t4t.associates/char/sorcery/#commit/1acdf74737b6ad81a929b6ab717b087033bba32f">a commit diff in sorcery</a></figcaption>
-</figure>
+<char-include src="./sorcery-repo-viewer/commit-diff.html"></char-include>
 
 in the near-term i want to add support for CI annotations (which i am opinionated about, and will talk about in a future blog post!! smash that RSS button) & maybe in the future i'll extend the repo viewer into a discrete, more batteries-included forge project that i can use with my friends (once we really distill down to what's most important to us and what is superfluous...)
 

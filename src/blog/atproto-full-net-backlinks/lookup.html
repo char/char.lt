@@ -1,0 +1,55 @@
+<figure class="lookup-diagram">
+<svg viewBox="0 0 720 490" role="img" aria-labelledby="lookup-title">
+  <title id="lookup-title">local filters and frame fences plan remote reads for a backlink query</title>
+  <defs>
+    <marker id="lookup-arrowhead" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1 1 L 9 6 L 1 11" />
+    </marker>
+  </defs>
+  <g class="query">
+    <rect x="265" y="12" width="190" height="44" />
+    <text x="360" y="40">target = 0x42…</text>
+  </g>
+  <line class="flow" x1="360" y1="57" x2="360" y2="87" marker-end="url(#lookup-arrowhead)" />
+  <rect class="panel" x="25" y="88" width="670" height="110" rx="4" />
+  <text class="stage-label" x="45" y="116">1. probe candidate tables' filters (local)</text>
+  <g class="table match">
+    <rect x="100" y="138" width="160" height="42" />
+    <text x="180" y="164">A: possible match</text>
+  </g>
+  <g class="table filter-miss">
+    <rect x="280" y="138" width="160" height="42" />
+    <text x="360" y="164">B: absent</text>
+  </g>
+  <g class="table match">
+    <rect x="460" y="138" width="160" height="42" />
+    <text x="540" y="164">C: possible match</text>
+  </g>
+  <line class="flow" x1="360" y1="199" x2="360" y2="229" marker-end="url(#lookup-arrowhead)" />
+  <rect class="panel" x="25" y="230" width="670" height="110" rx="4" />
+  <text class="stage-label" x="45" y="258">2. binary-search frame fences (local)</text>
+  <g class="blocks">
+    <rect x="100" y="280" width="80" height="42" />
+    <rect class="match" x="180" y="280" width="80" height="42" />
+    <rect class="match" x="260" y="280" width="80" height="42" />
+    <rect x="380" y="280" width="80" height="42" />
+    <rect class="match" x="460" y="280" width="80" height="42" />
+    <rect x="540" y="280" width="80" height="42" />
+    <text x="140" y="306">A0</text>
+    <text x="220" y="306">A1</text>
+    <text x="300" y="306">A2</text>
+    <text x="420" y="306">C0</text>
+    <text x="500" y="306">C1</text>
+    <text x="580" y="306">C2</text>
+  </g>
+  <line class="flow" x1="360" y1="341" x2="360" y2="371" marker-end="url(#lookup-arrowhead)" />
+  <rect class="panel" x="25" y="372" width="670" height="106" rx="4" />
+  <text class="stage-label" x="45" y="400">3. fetch candidate frames concurrently (disk or S3)</text>
+  <g class="get">
+    <rect x="160" y="420" width="180" height="42" />
+    <text x="250" y="446">A.data: frames 1–2</text>
+    <rect x="380" y="420" width="180" height="42" />
+    <text x="470" y="446">C.data: frame 1</text>
+  </g>
+</svg>
+</figure>

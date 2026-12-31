@@ -1,0 +1,58 @@
+<figure class="sorcery-diagram">
+<div class="sequence-pair">
+<svg viewBox="0 0 350 356" role="img" aria-labelledby="sorcery-direct-title sorcery-direct-desc">
+  <title id="sorcery-direct-title">fetching history directly from loose git objects</title>
+  <desc id="sorcery-direct-desc">the browser fetches commit C, learns its parent B, fetches B, then learns and fetches A. each consecutive parent lookup requires another round-trip.</desc>
+  <defs>
+    <marker id="sorcery-direct-arrow" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1 1 L 9 6 L 1 11" />
+    </marker>
+  </defs>
+  <text class="heading" x="175" y="22">direct object fetching</text>
+  <text x="55" y="54">browser</text>
+  <text x="295" y="54">server</text>
+  <path class="lifeline" d="M 55 66 V 298 M 295 66 V 298" />
+  <g class="flow" marker-end="url(#sorcery-direct-arrow)">
+    <path d="M 55 82 L 295 98" />
+    <path d="M 295 120 L 55 136" />
+    <path d="M 55 162 L 295 178" />
+    <path d="M 295 200 L 55 216" />
+    <path d="M 55 242 L 295 258" />
+    <path d="M 295 280 L 55 296" />
+  </g>
+  <text class="code label" x="175" y="79">GET C</text>
+  <text class="label" x="175" y="118">C → parent B</text>
+  <text class="code label" x="175" y="159">GET B</text>
+  <text class="label" x="175" y="198">B → parent A</text>
+  <text class="code label" x="175" y="239">GET A</text>
+  <text class="label" x="175" y="278">A → …</text>
+  <g class="result">
+    <rect x="65" y="316" width="220" height="32" />
+    <text x="175" y="337">3 commits / 3 round-trips</text>
+  </g>
+</svg>
+<svg viewBox="0 0 350 346" role="img" aria-labelledby="sorcery-smart-title sorcery-smart-desc">
+  <title id="sorcery-smart-title">fetching the same history with optional smart fetch</title>
+  <desc id="sorcery-smart-desc">the browser requests history starting at A. the server follows parent links locally & returns A, B, and C in one round-trip.</desc>
+  <defs>
+    <marker id="sorcery-smart-arrow" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1 1 L 9 6 L 1 11" />
+    </marker>
+  </defs>
+  <text class="heading" x="175" y="22">smart fetch</text>
+  <text x="55" y="54">browser</text>
+  <text x="295" y="54">server</text>
+  <path class="lifeline" d="M 55 66 V 184 M 295 66 V 184" />
+  <path class="flow" d="M 55 82 L 295 98" marker-end="url(#sorcery-smart-arrow)" />
+  <text class="code label" x="175" y="79">QUERY …/obj</text>
+  <text class="label" x="175" y="120">(server follows parents)</text>
+  <path class="flow" d="M 295 166 L 55 182" marker-end="url(#sorcery-smart-arrow)" />
+  <text class="label" x="175" y="160">bundle: A + B + C</text>
+  <g class="result">
+    <rect x="65" y="202" width="220" height="32" />
+    <text x="175" y="223">3 commits / 1 round-trip</text>
+  </g>
+</svg>
+</div>
+<figcaption>round-trip reduction with the help of the server!</figcaption>
+</figure>

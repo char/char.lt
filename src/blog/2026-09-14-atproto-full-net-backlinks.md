@@ -47,29 +47,7 @@ high-touch local options are still open: running `garage` or similar in-homelab 
 
 the drawbacks of remote storage are that query latencies go way up (especially for data dependency waterfalls!) because you're literally over WAN to get any data. but i think it's worth it & via some slightly more involved engineering we can avoid the pathological cases (e.g. via small local indices)
 
-<figure class="storage-diagram">
-<svg viewBox="0 0 720 240" role="img" aria-labelledby="storage-title">
-  <title id="storage-title">storage portions between the VPS and object storage</title>
-  <defs>
-    <marker id="storage-arrowhead" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-      <path d="M 1 1 L 9 6 L 1 11" />
-    </marker>
-  </defs>
-  <g class="storage-node">
-    <rect x="35" y="85" width="160" height="80" rx="4" />
-    <text x="115" y="122">my-server</text>
-    <text class="capacity" x="115" y="145">≈50 GiB</text>
-  </g>
-  <line class="storage-link" x1="196" y1="125" x2="419" y2="125" marker-start="url(#storage-arrowhead)" marker-end="url(#storage-arrowhead)" />
-  <text x="305" y="105">WAN (slow!)</text>
-  <g class="storage-node">
-    <path d="M 420 65 V 155 C 420 167 471 175 535 175 C 599 175 650 167 650 155 V 65" />
-    <ellipse class="storage-top" cx="535" cy="65" rx="115" ry="20" />
-    <text x="535" y="122">s3://…</text>
-    <text class="capacity" x="535" y="145">≈1 TiB</text>
-  </g>
-</svg>
-</figure>
+<char-include src="./atproto-full-net-backlinks/storage.html"></char-include>
 
 ## fixed-width data
 
@@ -178,55 +156,7 @@ we can do size-tiered compaction: group fully-published runs by compressed size,
 
 when we flush in-memory writes (to keep memory usage appropriately bounded!), we'll sort them and write a **"delta run"** which is characterized by having a single table: unlike a _compacted_ run, a delta run can contain frames from all shards - queries will need to check deltas at the same time as all the compacted runs, so we should eventually compact them into larger runs too.
 
-<figure class="lsm-diagram">
-<svg viewBox="0 0 720 370" role="img" aria-labelledby="lsm-title">
-  <title id="lsm-title">compaction: eight runs merge by shard</title>
-  <defs>
-    <marker id="lsm-arrowhead" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M 1 1 L 9 6 L 1 11" />
-    </marker>
-  </defs>
-  <text x="360" y="28">8 similarly sized published runs</text>
-  <g class="run">
-    <rect x="40" y="46" width="80" height="42" />
-    <rect x="120" y="46" width="80" height="42" />
-    <rect x="200" y="46" width="80" height="42" />
-    <rect x="280" y="46" width="80" height="42" />
-    <rect x="360" y="46" width="80" height="42" />
-    <rect x="440" y="46" width="80" height="42" />
-    <rect x="520" y="46" width="80" height="42" />
-    <rect x="600" y="46" width="80" height="42" />
-    <text x="80" y="73">A</text>
-    <text x="160" y="73">B</text>
-    <text x="240" y="73">C</text>
-    <text x="320" y="73">D</text>
-    <text x="400" y="73">E</text>
-    <text x="480" y="73">F</text>
-    <text x="560" y="73">G</text>
-    <text x="640" y="73">H</text>
-  </g>
-  <line class="compact" x1="360" y1="89" x2="360" y2="130" marker-end="url(#lsm-arrowhead)" />
-  <text x="360" y="153">(each worker reads one shard from all 8 input runs)</text>
-  <g class="run">
-    <rect x="40" y="176" width="160" height="48" />
-    <rect x="240" y="176" width="160" height="48" />
-    <rect x="520" y="176" width="160" height="48" />
-    <text x="120" y="206">shard 1</text>
-    <text x="320" y="206">shard 2</text>
-    <text x="460" y="206">…</text>
-    <text x="600" y="206">shard 64</text>
-  </g>
-  <g class="merge-links">
-    <path d="M 120 225 V 252 H 600 V 225 M 320 225 V 252" />
-    <line x1="360" y1="252" x2="360" y2="282" marker-end="url(#lsm-arrowhead)" />
-  </g>
-  <g class="result">
-    <rect x="160" y="284" width="400" height="64" />
-    <text x="360" y="310">all 64 shards become tables</text>
-    <text x="360" y="334">and placed into 1 run</text>
-  </g>
-</svg>
-</figure>
+<char-include src="./atproto-full-net-backlinks/lsm.html"></char-include>
 
 ## metadata and bulk data
 
@@ -255,61 +185,7 @@ this means that to serve a query, we look at the full deltas + our target's shar
 
 additionally, when we're compacting backlink runs, we can deduplicate identical backlinks with differing `sourceRev` values, keeping the fresher ones.
 
-<figure class="lookup-diagram">
-<svg viewBox="0 0 720 490" role="img" aria-labelledby="lookup-title">
-  <title id="lookup-title">local filters and frame fences plan remote reads for a backlink query</title>
-  <defs>
-    <marker id="lookup-arrowhead" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M 1 1 L 9 6 L 1 11" />
-    </marker>
-  </defs>
-  <g class="query">
-    <rect x="265" y="12" width="190" height="44" />
-    <text x="360" y="40">target = 0x42…</text>
-  </g>
-  <line class="flow" x1="360" y1="57" x2="360" y2="87" marker-end="url(#lookup-arrowhead)" />
-  <rect class="panel" x="25" y="88" width="670" height="110" rx="4" />
-  <text class="stage-label" x="45" y="116">1. probe candidate tables' filters (local)</text>
-  <g class="table match">
-    <rect x="100" y="138" width="160" height="42" />
-    <text x="180" y="164">A: possible match</text>
-  </g>
-  <g class="table filter-miss">
-    <rect x="280" y="138" width="160" height="42" />
-    <text x="360" y="164">B: absent</text>
-  </g>
-  <g class="table match">
-    <rect x="460" y="138" width="160" height="42" />
-    <text x="540" y="164">C: possible match</text>
-  </g>
-  <line class="flow" x1="360" y1="199" x2="360" y2="229" marker-end="url(#lookup-arrowhead)" />
-  <rect class="panel" x="25" y="230" width="670" height="110" rx="4" />
-  <text class="stage-label" x="45" y="258">2. binary-search frame fences (local)</text>
-  <g class="blocks">
-    <rect x="100" y="280" width="80" height="42" />
-    <rect class="match" x="180" y="280" width="80" height="42" />
-    <rect class="match" x="260" y="280" width="80" height="42" />
-    <rect x="380" y="280" width="80" height="42" />
-    <rect class="match" x="460" y="280" width="80" height="42" />
-    <rect x="540" y="280" width="80" height="42" />
-    <text x="140" y="306">A0</text>
-    <text x="220" y="306">A1</text>
-    <text x="300" y="306">A2</text>
-    <text x="420" y="306">C0</text>
-    <text x="500" y="306">C1</text>
-    <text x="580" y="306">C2</text>
-  </g>
-  <line class="flow" x1="360" y1="341" x2="360" y2="371" marker-end="url(#lookup-arrowhead)" />
-  <rect class="panel" x="25" y="372" width="670" height="106" rx="4" />
-  <text class="stage-label" x="45" y="400">3. fetch candidate frames concurrently (disk or S3)</text>
-  <g class="get">
-    <rect x="160" y="420" width="180" height="42" />
-    <text x="250" y="446">A.data: frames 1–2</text>
-    <rect x="380" y="420" width="180" height="42" />
-    <text x="470" y="446">C.data: frame 1</text>
-  </g>
-</svg>
-</figure>
+<char-include src="./atproto-full-net-backlinks/lookup.html"></char-include>
 
 ## updates & deletes
 

@@ -1,0 +1,23 @@
+<figure class="storage-diagram">
+<svg viewBox="0 0 720 240" role="img" aria-labelledby="storage-title">
+  <title id="storage-title">storage portions between the VPS and object storage</title>
+  <defs>
+    <marker id="storage-arrowhead" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M 1 1 L 9 6 L 1 11" />
+    </marker>
+  </defs>
+  <g class="storage-node">
+    <rect x="35" y="85" width="160" height="80" rx="4" />
+    <text x="115" y="122">my-server</text>
+    <text class="capacity" x="115" y="145">≈50 GiB</text>
+  </g>
+  <line class="storage-link" x1="196" y1="125" x2="419" y2="125" marker-start="url(#storage-arrowhead)" marker-end="url(#storage-arrowhead)" />
+  <text x="305" y="105">WAN (slow!)</text>
+  <g class="storage-node">
+    <path d="M 420 65 V 155 C 420 167 471 175 535 175 C 599 175 650 167 650 155 V 65" />
+    <ellipse class="storage-top" cx="535" cy="65" rx="115" ry="20" />
+    <text x="535" y="122">s3://…</text>
+    <text class="capacity" x="535" y="145">≈1 TiB</text>
+  </g>
+</svg>
+</figure>

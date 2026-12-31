@@ -1,0 +1,44 @@
+<figure class="sorcery-fakeshot">
+<div class="screen" role="img" aria-label="a screenshot of sorcery's commit diff view" tabindex="0">
+<div class="commit-page" aria-hidden="true">
+  <div class="repo-heading">
+    <div><div class="repo-name">char/sorcery</div><div class="muted">static-files based git repo viewer</div></div>
+    <code class="clone">git clone https://git.t4t.associates/char/sorcery</code>
+  </div>
+  <div class="muted">← close</div>
+  <div class="crumbs"><span class="link">sorcery</span><span class="muted">•</span><span><span class="muted">commit: </span>1acdf74</span><span class="link push-right">browse files</span></div>
+  <div class="subject">remove --allow-all from ngx script</div>
+  <div class="muted">idk why i was even pretending to need permissions here</div>
+  <dl class="metadata">
+    <dt>author</dt><dd><code>Charlotte Som &lt;charlotte@som.codes&gt;</code></dd>
+    <dt>date</dt><dd><code>2026-09-07 19:32 +0100</code></dd>
+    <dt>commit</dt><dd><code>1acdf74737b6ad81a929b6ab717b087033bba32f</code></dd>
+    <dt>parent</dt><dd><code class="link">f92b8f41e7dd0d095b0316ee2bd55a7cc38b5550</code></dd>
+    <dt>change-id</dt><dd><code>kzwvxtnpoysllvtzsysolnxmxxsxrtyo</code></dd>
+  </dl>
+  <div class="stats"><span class="added">+2</span><span>•</span><span class="removed">-2</span><span>•</span><span>2 changed files</span></div>
+  <div class="file-diff">
+    <div class="file-heading"><code>README.md</code><span class="added push-right">+1</span><span class="removed">-1</span><span class="link">view</span></div>
+    <div class="diff-line hunk"><span>@@ -26,7 +26,7 @@</span></div>
+    <div class="diff-line"><span>26</span><span>26</span><span></span><code>production nginx config generated via [`@char/ngx`](https://jsr.io/@char/ngx):</code></div>
+    <div class="diff-line"><span>27</span><span>27</span><span></span><code></code></div>
+    <div class="diff-line"><span>28</span><span>28</span><span></span><code>```sh</code></div>
+    <div class="diff-line del"><span>29</span><span></span><span class="removed">-</span><code>deno run -A sorcery.ngx.ts &gt; sorcery.conf</code></div>
+    <div class="diff-line add"><span></span><span>29</span><span class="added">+</span><code>deno run sorcery.ngx.ts &gt; sorcery.conf</code></div>
+    <div class="diff-line"><span>30</span><span>30</span><span></span><code>```</code></div>
+    <div class="diff-line"><span>31</span><span>31</span><span></span><code></code></div>
+    <div class="diff-line"><span>32</span><span>32</span><span></span><code>## systemd</code></div>
+  </div>
+  <div class="file-diff">
+    <div class="file-heading"><code>sorcery.ngx.ts</code><span class="added push-right">+1</span><span class="removed">-1</span><span class="link">view</span></div>
+    <div class="diff-line hunk"><span>@@ -1,4 +1,4 @@</span></div>
+    <div class="diff-line del"><span>1</span><span></span><span class="removed">-</span><code>#!/usr/bin/env -S deno run -A</code></div>
+    <div class="diff-line add"><span></span><span>1</span><span class="added">+</span><code>#!/usr/bin/env -S deno run</code></div>
+    <div class="diff-line"><span>2</span><span>2</span><span></span><code></code></div>
+    <div class="diff-line"><span>3</span><span>3</span><span></span><code><span class="keyword">import</span> ngx <span class="keyword">from</span> <span class="string">"jsr:@char/ngx@0.2"</span>;</code></div>
+    <div class="diff-line"><span>4</span><span>4</span><span></span><code></code></div>
+  </div>
+</div>
+</div>
+<figcaption><a href="https://git.t4t.associates/char/sorcery/#commit/1acdf74737b6ad81a929b6ab717b087033bba32f">a commit diff in sorcery</a></figcaption>
+</figure>
