@@ -174,66 +174,9 @@ we pull all the row pins up high by default (via pull-up resistors) and then to 
 one caveat: since a switch conducts in both directions, pressing three corners of a rectangle can create a circuitous path through all three switches, implying a fourth 'ghost' key - to avoid this, we interpose a diode between the input and the switch: this way, input current can't flow "backward" along a row/column to find a different switch to route through.
 
 <figure class="key-ghosting">
-<div class="ghosting-controls">
-  <label class="ghosting-diodes"><input type="checkbox" autocomplete="off"> with diodes</label>
-  <label class="ghosting-direction"><input type="checkbox" autocomplete="off"> (pedantic mode)</label>
-</div>
-<svg viewBox="0 0 480 360" role="img" xmlns="http://www.w3.org/2000/svg">
-  <g class="wires">
-    <path d="M230 35 V285 M400 35 V285 M170 60 V90 H230 M340 60 V90 H400 M340 190 V220 H400 M170 190 V220 H180 L210 202 M220 220 H230" />
-    <path class="continuation" d="M230 12 V35 M400 12 V35 M230 285 V308 M400 285 V308 M75 60 H105 M440 60 H466 M75 190 H105 M440 190 H466" />
-  </g>
-  <path class="detour" d="M105 60 H170 V90 H230 V285" />
-  <path class="detour continuation" d="M230 285 V308" />
-  <path class="detour ghost" d="M340 190 V220 H400 V90 H340 V60" />
-  <path class="wire-clearance" d="M220 60 Q230 40 240 60 M390 60 Q400 40 410 60 M220 190 Q230 170 240 190 M390 190 Q400 170 410 190" />
-  <path class="wires" d="M170 60 H220 Q230 40 240 60 H390 Q400 40 410 60 H440 M105 190 H220 Q230 170 240 190 H390 Q400 170 410 190 H440" />
-  <path class="detour ghost" d="M340 60 H240 Q230 40 220 60 H170 M105 190 H220 Q230 170 240 190 H340" />
-  <g class="junctions">
-    <circle cx="170" cy="60" r="3" />
-    <circle cx="340" cy="60" r="3" />
-    <circle cx="230" cy="90" r="3" />
-    <circle cx="400" cy="90" r="3" />
-    <circle cx="170" cy="190" r="3" />
-    <circle cx="340" cy="190" r="3" />
-    <circle cx="230" cy="220" r="3" />
-    <circle cx="400" cy="220" r="3" />
-  </g>
-  <g class="contacts">
-    <circle cx="180" cy="90" r="3" />
-    <circle cx="220" cy="90" r="3" />
-    <circle cx="350" cy="90" r="3" />
-    <circle cx="390" cy="90" r="3" />
-    <circle cx="180" cy="220" r="3" />
-    <circle cx="220" cy="220" r="3" />
-    <circle cx="350" cy="220" r="3" />
-    <circle cx="390" cy="220" r="3" />
-  </g>
-  <g class="diodes diode-only">
-    <path class="active" d="M164 71 H176 L170 81 Z M164 81 H176" />
-    <path d="M334 71 H346 L340 81 Z M334 81 H346 M334 201 H346 L340 211 Z M334 211 H346 M164 201 H176 L170 211 Z M164 211 H176" />
-  </g>
-  <path class="arrows low-direction" aria-hidden="true" d="M133 55 L125 60 L133 65 M225 275 L230 267 L235 275" />
-  <path class="arrows ghost low-direction" aria-hidden="true" d="M133 185 L125 190 L133 195 M395 157 L400 165 L405 157 M272 55 L280 60 L272 65" />
-  <path class="arrows current-direction" aria-hidden="true" d="M125 55 L133 60 L125 65 M225 267 L230 275 L235 267" />
-  <path class="arrows ghost current-direction" aria-hidden="true" d="M125 185 L133 190 L125 195 M395 165 L400 157 L405 165 M280 55 L272 60 L280 65" />
-  <g class="labels" text-anchor="middle">
-    <text x="32" y="54">row</text>
-    <text x="32" y="76" class="active-label">(active)</text>
-    <text x="32" y="185">row</text>
-    <text x="32" y="207" class="active-label ghost">(ghost)</text>
-    <text x="32" y="207" class="muted-label diode-only">(inactive)</text>
-    <text x="145" y="95" class="active-label">A</text>
-    <text x="315" y="95" class="ghost-label">B</text>
-    <text x="315" y="225" class="ghost-label">C</text>
-    <text x="145" y="225">D</text>
-    <text x="145" y="247" class="muted-label">(not held)</text>
-    <text x="230" y="334">col</text>
-    <text x="230" y="356" class="active-label">(driven)</text>
-    <text x="400" y="334">col</text>
-    <text x="400" y="356" class="muted-label">(not driven)</text>
-  </g>
-</svg>
+
+<char-include src="./keyboard-firmware/key-ghosting.html"></char-include>
+
 <figcaption>
 
 without diodes, you would encounter a "ghost press" at D when switches A, B, and C are held: the current flows from the column, through A, B, C, then directly into the row (implying D is held when it isn't!).
@@ -244,59 +187,9 @@ without diodes, you would encounter a "ghost press" at D when switches A, B, and
 so, to collect a scan over the entire matrix we just need to iterate every column, drive its pin low, wait a little for electrics to settle, and then sense on all the row pins!
 
 <figure class="key-matrix">
-<div class="key-matrix-grid">
-  <div class="mcu">microcontroller</div>
-  <div class="columns" role="radiogroup" aria-label="driven column">
-    <div class="column" data-column="0">
-      <label class="pin">col 0 <span class="pin-level"><span class="hi">HI</span><span class="lo">LO</span></span><input type="radio" name="key-matrix-column" aria-label="col 0" checked></label>
-      <div class="wire"></div>
-    </div>
-    <div class="column" data-column="1">
-      <label class="pin">col 1 <span class="pin-level"><span class="hi">HI</span><span class="lo">LO</span></span><input type="radio" name="key-matrix-column" aria-label="col 1"></label>
-      <div class="wire"></div>
-    </div>
-    <div class="column" data-column="2">
-      <label class="pin">col 2 <span class="pin-level"><span class="hi">HI</span><span class="lo">LO</span></span><input type="radio" name="key-matrix-column" aria-label="col 2"></label>
-      <div class="wire"></div>
-    </div>
-    <div class="column" data-column="3">
-      <label class="pin">col 3 <span class="pin-level"><span class="hi">HI</span><span class="lo">LO</span></span><input type="radio" name="key-matrix-column" aria-label="col 3"></label>
-      <div class="wire"></div>
-    </div>
-  </div>
-  <div class="row" data-row="0">
-    <div class="pin">row 0 <span class="pin-level"><span class="hi">HI</span><span class="lo">LO</span></span></div>
-    <div class="wire"></div>
-    <label class="key" data-column="0"><input type="checkbox" aria-label="key at row 0, col 0"></label>
-    <label class="key" data-column="1"><input type="checkbox" aria-label="key at row 0, col 1"></label>
-    <label class="key" data-column="2"><input type="checkbox" aria-label="key at row 0, col 2"></label>
-    <label class="key" data-column="3"><input type="checkbox" aria-label="key at row 0, col 3"></label>
-  </div>
-  <div class="row" data-row="1">
-    <div class="pin">row 1 <span class="pin-level"><span class="hi">HI</span><span class="lo">LO</span></span></div>
-    <div class="wire"></div>
-    <label class="key" data-column="0"><input type="checkbox" aria-label="key at row 1, col 0"></label>
-    <label class="key" data-column="1"><input type="checkbox" aria-label="key at row 1, col 1" checked></label>
-    <label class="key" data-column="2"><input type="checkbox" aria-label="key at row 1, col 2" checked></label>
-    <label class="key" data-column="3"><input type="checkbox" aria-label="key at row 1, col 3"></label>
-  </div>
-  <div class="row" data-row="2">
-    <div class="pin">row 2 <span class="pin-level"><span class="hi">HI</span><span class="lo">LO</span></span></div>
-    <div class="wire"></div>
-    <label class="key" data-column="0"><input type="checkbox" aria-label="key at row 2, col 0"></label>
-    <label class="key" data-column="1"><input type="checkbox" aria-label="key at row 2, col 1"></label>
-    <label class="key" data-column="2"><input type="checkbox" aria-label="key at row 2, col 2"></label>
-    <label class="key" data-column="3"><input type="checkbox" aria-label="key at row 2, col 3"></label>
-  </div>
-  <div class="row" data-row="3">
-    <div class="pin">row 3 <span class="pin-level"><span class="hi">HI</span><span class="lo">LO</span></span></div>
-    <div class="wire"></div>
-    <label class="key" data-column="0"><input type="checkbox" aria-label="key at row 3, col 0"></label>
-    <label class="key" data-column="1"><input type="checkbox" aria-label="key at row 3, col 1"></label>
-    <label class="key" data-column="2"><input type="checkbox" aria-label="key at row 3, col 2" checked></label>
-    <label class="key" data-column="3"><input type="checkbox" aria-label="key at row 3, col 3"></label>
-  </div>
-</div>
+
+<char-include src="./keyboard-firmware/key-matrix.tsx"></char-include>
+
 <figcaption>
 
 a 4×4 row2col key matrix. to scan, we drive each column pin low and sense via the row pins. [^css-diagram]
