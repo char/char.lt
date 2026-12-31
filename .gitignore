@@ -6,3 +6,4 @@
 /src/blog/predraft-*/
 /src/css/blog/predraft-*.css
 /src/assets/blog/predraft-*/
+/.env
