@@ -156,7 +156,7 @@ their own results kinda point that way: gradient descent on the same architectur
 
 let me break incredible ground by saying: we can do regular computing on the computer. if only there were some way to let the LLM use a computer?
 
-contemporary models are RLed for tool calling (where they output, like, `<antml:function_calls>` blocks??) so we can just give them a schema and let them execute code and inspect results.[^toolcalls] this is very useful because you can have a fuzzy natural-language system work in tandem with an exact-but-rigid general-purpose system, so you can automate pretty much any verifiable computer task.
+contemporary models are RLed for tool calling (where they output, like, `<antml:function_calls>` blocks and the inference engine interrupts[^toolcalls]) so we can just give them a schema and let them execute code and inspect results. this is very useful because you can have a fuzzy natural-language system work in tandem with an exact-but-rigid general-purpose system, so you can automate pretty much any verifiable computer task.
 
 you know what's a verifiable computer task? solving mazes. playing breakout. driving a car over a ramp. balancing an inverted double pendulum. what if we just have the agent write code to do these things instead of making a mini-me transformer model which is isomorphic to writing code to do these things? wouldn't that be lit? let's try it actually
 
