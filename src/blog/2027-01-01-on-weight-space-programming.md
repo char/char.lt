@@ -4,6 +4,7 @@ description: we can compute known functions with a conventional computer
 stylesheets:
   - /css/vendor/katex.min.css
   - /css/blog/on-weight-space-programming.css
+featured: true
 ---
 
 ## "weight-space programming"
