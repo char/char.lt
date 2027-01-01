@@ -11,7 +11,7 @@ featured: true
 
 ## "weight-space programming"
 
-since ["Sparks of Weight-Space Programming"](https://rikiyat.github.io/blog/weight-space-programming/) out of MIT CSAIL there's been kind of a public fervor over this mode of operation, where instead of training a neural network with gradient descent, you have an LLM directly read, edit, or write the target model's weights. it's almost every day that you see weight-space programming results paraded around the timeline as, like, the dawn of a totally revolutionary era.[^wsp1]
+since ["Sparks of Weight-Space Programming"](https://rikiyat.github.io/blog/weight-space-programming/) out of MIT CSAIL there's been kind of a public fervor over this mode of operation, where instead of training a neural network with gradient descent, you have an LLM directly read, edit, or write the target model's weights. it's almost every day that you see weight-space programming results paraded around the timeline as, like, the dawn of a totally revolutionary era.
 
 in the CSAIL post the headline result is that GPT-6 Astra managed to tune a Qwen3.5-0.8B from a 7.9% MATH-500 pass rate to 48.1%! except this gain stems almost entirely from a reasoning loop issue which was stunting benchmark scores in many classes of task, and not that the target model suddenly became more capable at specifically math. when they tried Gemma 3 270M, which rarely gets stuck in loops, Astra couldn't improve it: in their own words, editing the weights "could not add an ability the model lacked".
 
@@ -19,7 +19,7 @@ so GPT-6 Astra could ablate a reasoning loop failure mode out of Qwen3.5-0.8B on
 
 1) we already knew about ablation
 2) the model got a pretty big hint about what to look for - [the prompt](https://github.com/RikiyaT/lm_understand-logs/blob/main/exp8_math/runs/p50c/message.txt) literally says "if the model often fails because it repeats itself and never finishes, finding and fixing what drives that repetition counts".
-3) this is being taken as a novel paradigm where LLMs "write weights from scratch" to eventually create superintelligent superefficient models, but there's no scaling proven here
+3) this is being taken as a novel paradigm where LLMs "write weights from scratch" to eventually create superintelligent superefficient models, but there's no scaling proven here[^wsp1]
 
 the CSAIL release also has the model tackle a bunch of games, and essentially for each case it thinks of an algorithmic solution, and then expresses it as a policy network's weights - this is cool but, again, it's straightforward arithmetic reasoning. even the "small edit" for the car-over-ramp example introduces extreme weights to make a hardcoded algorithm outvote the existing policy - in the first actor layer, the largest bias goes from .094 to 876 (in magnitude).
 
