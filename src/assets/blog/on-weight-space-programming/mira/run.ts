@@ -14,7 +14,7 @@ export { modelId };
 
 const observation = `Define a synchronous function \`choose(observation)\` that returns \`'left'\`, \`'right'\`, or \`'noop'\`. The argument is a 10×10×4 boolean array indexed \`[row][column][channel]\` with the origin at the top left, and channels in order: paddle, current ball, previous ball, brick. Actions are not sticky. Each episode runs your code in a fresh sandbox; the environment passes only this observation, not the simulator, internal game state, step counter, seed, or score.`;
 
-export const prompt = `Write a JavaScript Breakout policy that survives ${horizon} steps from both starting positions. When the ball reaches the bottom row, the paddle catches it if it is directly beneath the ball or one column ahead in the ball’s direction of travel; catching it ahead reverses the ball’s horizontal direction.
+export const prompt = `Write a JavaScript Breakout policy that survives ${horizon} steps from both starting positions.
 
 ${observation}
 

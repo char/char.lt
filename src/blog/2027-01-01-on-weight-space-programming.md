@@ -177,7 +177,7 @@ i already wrote a simple completions API library for my JavaScript runtime, so i
 
 <char-include src="./on-weight-space-programming/breakout/agent.tsx"></char-include>
 
-it actually wrote a simpler policy: instead of smartly waiting where a bounce will land, it just chases wherever the ball will be on the next step. that's good enough to survive all 5000 simulation steps for this MinAtar Breakout clone, since the ball and paddle move in lockstep turns. it even breaks more bricks than the fancier policy above: 417, vs. 390 or 374 depending on which side the ball starts from.
+it actually wrote a simpler policy: instead of smartly waiting where a bounce will land, it just moves the paddle towards wherever the ball currently is. it doesn't even check which way the ball is going! in this MinAtar Breakout clone the paddle can move sideways just as fast as the ball, so it's good enough to survive the 5000 trial simulation steps.
 
 same deal for mazes: here's DeepSeek writing a breadth-first search.
 
