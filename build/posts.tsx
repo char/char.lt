@@ -1,13 +1,12 @@
-import { exists, mkdirs, readTextFile, writeTextFile } from "avril:fs";
+import { mkdirs, readTextFile, writeTextFile } from "avril:fs";
 import { dirname, relative, resolve } from "avril:path";
-import { readDir, remove, run } from "avril:std";
+import { run } from "avril:std";
 import { runTasks, type TaskDef } from "avril:task";
 import { BlogPost, blogPostStylesheets } from "#/src/blog/post.tsx";
 import { baseStylesheets } from "#/src/layout/document.tsx";
 import type { PostSource } from "./content.ts";
 import type { FeedPost } from "./feed.ts";
 import { markdownIncludes, renderMarkdown } from "./markdown.ts";
-import { outDir } from "./out-dir.ts";
 import { pagePath, writePage } from "./output.ts";
 
 const feedCache = (post: PostSource) => `.avril/post-feed${post.url}index.html`;
@@ -96,22 +95,4 @@ export async function loadFeedPosts(posts: PostSource[]): Promise<FeedPost[]> {
       plain: await readTextFile(feedCache(post)),
     })),
   );
-}
-
-/** The dated routes are owned by the blog, except for explicit standalone pages. */
-export async function removeStalePostPages(urls: string[]) {
-  const keep = new Set(urls.map(pagePath));
-  const blog = `${outDir}/blog`;
-  for await (const year of readDir(blog)) {
-    if (!year.isDirectory || !/^\d{4}$/.test(year.name)) continue;
-    for await (const month of readDir(`${blog}/${year.name}`)) {
-      if (!month.isDirectory || !/^\d{2}$/.test(month.name)) continue;
-      const directory = `${blog}/${year.name}/${month.name}`;
-      for await (const slug of readDir(directory)) {
-        if (!slug.isDirectory) continue;
-        const path = `${directory}/${slug.name}/index.html`;
-        if (!keep.has(path) && (await exists(path))) await remove(path);
-      }
-    }
-  }
 }
