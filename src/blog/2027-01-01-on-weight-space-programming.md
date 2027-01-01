@@ -9,7 +9,7 @@ stylesheets:
 
 ## "weight-space programming"
 
-since ["Sparks of Weight-Space Programming"](https://rikiyat.github.io/blog/weight-space-programming/) out of MIT CSAIL there's been kind of a public fervor over this mode of operation - it's almost every day that you see weight-space programming results paraded around the timeline as the dawn of a totally revolutionary era.[^wsp1]
+since ["Sparks of Weight-Space Programming"](https://rikiyat.github.io/blog/weight-space-programming/) out of MIT CSAIL there's been kind of a public fervor over this mode of operation, where instead of training a neural network with gradient descent, you have an LLM directly read, edit, or write the target model's weights. it's almost every day that you see weight-space programming results paraded around the timeline as, like, the dawn of a totally revolutionary era.[^wsp1]
 
 in the CSAIL post the headline result is that GPT-6 Astra managed to tune a Qwen3.5-0.8B from a 7.9% MATH-500 pass rate to 48.1%! except this gain stems almost entirely from a reasoning loop issue which was stunting benchmark scores in many classes of task, and not that the target model suddenly became more capable at specifically math. when they tried Gemma 3 270M, which rarely gets stuck in loops, Astra couldn't improve it: in their own words, editing the weights "could not add an ability the model lacked".
 
@@ -21,9 +21,9 @@ so GPT-6 Astra could ablate a reasoning loop failure mode out of Qwen3.5-0.8B on
 
 the CSAIL release also has the model tackle a bunch of games, and essentially for each case it thinks of an algorithmic solution, and then expresses it as a policy network's weights - this is cool but, again, it's straightforward arithmetic reasoning. even the "small edit" for the car-over-ramp example introduces extreme weights to make a hardcoded algorithm outvote the existing policy - in the first actor layer, the largest bias goes from .094 to 876 (in magnitude).
 
-[^wsp1]: ["A Language Model Built by Hand"](https://www.vals.ai/research/hand-built-language-model) is a similarly overhyped release - 200 mieux-que-public-frontier agents construct a language model which is a *worse* predictor of wikipedia text than the smallest GPT-2 (1.54 bits per byte vs. 1.16, with around the same number of parameters), and which doesn't really show any language generation capabilities at all. i would guess 200 GPT-Adas could also produce a Python script that achieves similar (or far better!) benchmark scores after several rounds of optimization too.
+[^wsp1]: ["A Language Model Built by Hand"](https://www.vals.ai/research/hand-built-language-model) is a similarly overhyped release - 200 mieux-que-public-frontier agents construct a language model which is a *worse* predictor of wikipedia text than the smallest GPT-2 (1.54 bits per byte vs. 1.16, with around the same number of parameters), and which, when left to write freely, spits out things like "the city of the city of the city of" - it does solve math word problems and some coding tasks, but via constructed solvers that a router fires up when the input looks like a benchmark question??? i would guess 200 GPT-Adas could also produce a Python script that achieves similar (or far better!) benchmark scores after several rounds of optimization too.
 
-there's one cool interpretability result in here buried by by hype and rabidity over projections of, like, sci-fi future self-improvement where models 0-shot spit out better versions of themselves: a frontier LLM can *read* the weights of trained models to figure out e.g. the game a policy network was trained on. i think a human would need to write a bunch of data visualization tools to achieve the same intuition (e.g. heatmaps and flamegraphs etcetc - the kind of observability/interpretability work we've been doing for years) - so that's like a cool shortcut for us :D
+there's one cool interpretability result in here buried by hype and rabidity over projections of, like, sci-fi future self-improvement where models 0-shot spit out better versions of themselves: a frontier LLM can *read* the weights of trained models to figure out e.g. the game a policy network was trained on. i think a human would need to write a bunch of data visualization tools to achieve the same intuition (e.g. heatmaps and flamegraphs etcetc - the kind of observability/interpretability work we've been doing for years) - so that's like a cool shortcut for us :D
 
 ## "algorithmic reasoning"
 
@@ -65,7 +65,7 @@ we can think of the neural net as a [One-instruction Set Computer](https://en.wi
 2. adds some scalar (the *bias*)
 3. clamps any negative result to 0
 
-step 3, y = max(0, x), is called a **rectified linear unit** (ReLU), because it's linear (dy_dx = 1 : x > 0) and rectified (for all x, y ≥ 0).
+step 3, y = max(0, x), is called a **rectified linear unit** (ReLU), because it's linear (dy/dx = 1 : x > 0) and rectified (for all x, y ≥ 0).
 
 <char-include src="./on-weight-space-programming/neurons/neuron.tsx"></char-include>
 
@@ -146,7 +146,9 @@ but to quote from its conclusion section:
 
 but when we already have a known algorithm, why not just straightforwardly execute the algorithm?
 
-the authors do have an answer for this: "A program run by an interpreter would also solve these tasks, but it says nothing about what a transformer can learn." - but i don't think this is a novel capabilities unlock to be heralded as a new era, and i think that trained models will look very different from converted circuits, so the interpretability gains might fall flat, too.
+the authors *do* have an answer for this: "A program run by an interpreter would also solve these tasks, but it says nothing about what a transformer can learn." - but i don't think this is a novel capabilities unlock to be heralded as a new era, and i think that trained models will look very different from converted circuits, so the interpretability gains might fall flat, too.
+
+their own results kinda point that way: gradient descent on the same architecture solves 0% of the mazes from scratch, and even when training *starts* at the written weights, it quickly deviates from them. the paper says "the written weights sit on a narrow peak", where blending in 0.01% random weights drops the benchmark score to 0%, while trained models they tested (HRM and TRM) can handle 1%. so a hand-written circuit tells you what a transformer *is able to* represent, but i think it's unlikely that these insights can transfer to anything that would result from a lab's training runs.
 
 ## computers are normal machines
 
@@ -196,6 +198,6 @@ a cheap model in tandem with a computer can do this too! the model:
 4. searches for swing-up parameters
 5. debugs the handoff between the two modes
 
-the *next* controller it submits passes! the entire process takes 2 and a half minutes (at regular OpenRouter speeds) and cost 1.4 cents. a far cry from 19 dollars of Opus tokens :3 *this* is algorithmic reasoning! at a much smaller budget..
+the *next* controller it submits passes! the entire process takes 2 and a half minutes (at regular OpenRouter speeds) and cost 1.4 cents. a far cry from the 19 dollars of Opus tokens it took to write the maze transformer :3 *this* is algorithmic reasoning! at a much smaller budget..
 
 so. let's not overhype baking algorithms into model weights: we can already run closed-form problems with a regular computer, and we can leave the inexpressible and open-ended problems to ML :D but you knew that already.
