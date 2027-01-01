@@ -1,7 +1,6 @@
 ---
 title: "i don't get the 'Weight-Space Programming' hype"
 description: we can compute known functions with a conventional computer
-unlisted: true
 stylesheets:
   - /css/vendor/katex.min.css
   - /css/blog/on-weight-space-programming.css
