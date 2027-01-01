@@ -1,15 +1,7 @@
 import { iframeSandbox } from "@char/mira/sandbox/browser";
-import {
-  dt,
-  initial,
-  length,
-  type State,
-} from "#/src/blog/on-weight-space-programming/pendulum/physics.ts";
-import {
-  type Frame,
-  runController,
-} from "#/src/blog/on-weight-space-programming/pendulum/controller.ts";
-import { playerControls } from "../player.ts";
+import { dt, initial, length, type State } from "../pendulum/physics.ts";
+import { type Frame, runController } from "../pendulum/controller.ts";
+import { playerControls } from "../shared/player.ts";
 import { connectAgent } from "./live.ts";
 import {
   parseRecording,
@@ -30,7 +22,6 @@ const held = demo.querySelector("[data-held]")!;
 const force = demo.querySelector("[data-force]")!;
 const status = demo.querySelector("[data-result]")!;
 const { play, rewind, speed, showPlaying } = playerControls(demo, "pendulum");
-const history = demo.querySelector<HTMLElement>("[data-history]")!;
 const editor = demo.querySelector("textarea")!;
 const codeLabel = demo.querySelector("[data-code-label]")!;
 const test = demo.querySelector<HTMLButtonElement>("[data-test]")!;
@@ -260,7 +251,6 @@ connectAgent(demo, {
     attempts = [];
     previews = [];
     cursor = undefined;
-    history.hidden = false;
     editorDirty = false;
     frames = [];
     reset(initial);
@@ -273,13 +263,12 @@ connectAgent(demo, {
     const take = parseRecording(input);
     attempts = take.attempts;
     previews = take.previews ?? [];
-    history.hidden = false;
     const last = attempts.at(-1);
     if (last) showAttempt(last, false);
     return take;
   },
   unavailable() {
-    status.textContent = "Recording unavailable";
+    demo.querySelector("[data-metrics]")!.textContent = "Recording unavailable";
   },
 });
 editor.value = `// This moves the cart but doesn't balance the pendulum.

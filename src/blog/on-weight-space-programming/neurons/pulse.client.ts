@@ -1,4 +1,4 @@
-import { pulseAt } from "#/src/blog/on-weight-space-programming/neurons/pulse-model.ts";
+import { pulseAt } from "./pulse-model.ts";
 
 const pulse = document.querySelector<HTMLElement>("#pulse")!;
 const presets = pulse.querySelector(".presets")!;

@@ -1,5 +1,5 @@
 import { schema as s, type Json } from "@char/mira";
-import { playerControls } from "../player.ts";
+import { playerControls } from "../shared/player.ts";
 import type { AgentEvent, TimedEvent, TranscriptData } from "./recording.ts";
 
 export type Demo = "breakout" | "maze" | "pendulum";

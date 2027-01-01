@@ -1,5 +1,6 @@
 import { iframeSandbox } from "@char/mira/sandbox/browser";
-import { enableIndentation } from "#/src/blog/on-weight-space-programming/shared/indent.ts";
+import { whenNear } from "../shared/nearby.ts";
+import { enableIndentation } from "../shared/indent.ts";
 import { transcriptPlayer, type Demo } from "./playback.ts";
 import type { AgentRun } from "./experiment.ts";
 import type { TimedEvent, TranscriptData } from "./recording.ts";
@@ -58,7 +59,11 @@ export function connectAgent(demo: HTMLElement, agent: AgentDemo) {
       if (!signal.aborted) agent.unavailable();
     }
   }
-  if (demo.dataset.recording) void loadRecording(demo.dataset.recording);
+  const url = demo.dataset.recording;
+  if (url)
+    whenNear([demo], "0px 0px 350px", () => {
+      if (!recording.signal.aborted) void loadRecording(url);
+    });
 
   start.disabled = false;
   start.onclick = async () => {

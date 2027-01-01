@@ -1,15 +1,8 @@
 import { credentialForms } from "./capture.ts";
 import type { Sandbox } from "@char/mira/codemode";
 import { runExperiment, type AgentRun, type Evaluation } from "./experiment.ts";
-import {
-  generateMaze,
-  makeMaze,
-  mazeSize,
-} from "#/src/blog/on-weight-space-programming/maze/maze-board.ts";
-import {
-  solveMaze,
-  solverLimits,
-} from "#/src/blog/on-weight-space-programming/maze/maze-solver.ts";
+import { generateMaze, makeMaze, mazeSize } from "../maze/maze-board.ts";
+import { solveMaze, solverLimits } from "../maze/maze-solver.ts";
 import type { SolverSubmission } from "./maze-recording.ts";
 
 export const mazeAgentLimits = {

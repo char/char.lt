@@ -85,10 +85,6 @@ export default function Routing() {
       <figcaption>
         move x past 1, then past 3. watch which neurons light up at each bend.
       </figcaption>
-      <script
-        type="module"
-        src="/assets/blog/on-weight-space-programming/routing.js"
-      />
     </figure>
   );
 }

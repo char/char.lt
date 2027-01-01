@@ -25,8 +25,8 @@ function updateRouting() {
     nodes[i].querySelector("text")!.textContent = String(value / 100);
   });
 
-  const cx = 32 + 260 * x / 500;
-  const cy = 200 - 176 * sum / 700;
+  const cx = 32 + (260 * x) / 500;
+  const cy = 200 - (176 * sum) / 700;
   dot.setAttribute("cx", String(cx));
   dot.setAttribute("cy", String(cy));
   guide.setAttribute("d", `M${cx} 200V${cy}H32`);

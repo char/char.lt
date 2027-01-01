@@ -1,5 +1,5 @@
 import { schema as s } from "@char/mira";
-import { submissionSchema } from "#/src/blog/on-weight-space-programming/breakout/session.ts";
+import { submissionSchema } from "../breakout/session.ts";
 
 const visibleEvents = [
   s.object({

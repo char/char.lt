@@ -1,14 +1,10 @@
 import { createRecorder } from "../shared/recorder.ts";
 import { modelId } from "../shared/model.ts";
-import {
-  mazeAgentLimits,
-  prompt,
-  runMazeAgent,
-} from "#/src/assets/blog/on-weight-space-programming/mira/maze-run.ts";
+import { mazeAgentLimits, prompt, runMazeAgent } from "../mira/maze-run.ts";
 import {
   parseMazeRecording,
   type MazeRecording,
-} from "#/src/assets/blog/on-weight-space-programming/mira/maze-recording.ts";
+} from "../mira/maze-recording.ts";
 
 const output = ".scratch/wsp-maze-recording-v1.json";
 const recorder = createRecorder(output, mazeAgentLimits.deadlineMs);

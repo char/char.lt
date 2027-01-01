@@ -1,4 +1,4 @@
-import { mazeAgentLimits } from "#/src/assets/blog/on-weight-space-programming/mira/maze-run.ts";
+import { mazeAgentLimits } from "../mira/maze-run.ts";
 import { Player, Transcript, TryLive } from "../shared/agent-player.tsx";
 import { modelName } from "../shared/model.ts";
 import { initialMaze, mazeSize, wallPath } from "./maze-board.ts";
@@ -66,10 +66,6 @@ export default function MazeDemo() {
       <noscript>
         Enable JavaScript to run the solver. S is start, G is goal.
       </noscript>
-      <script
-        type="module"
-        src="/assets/blog/on-weight-space-programming/mira/maze-demo.js"
-      />
     </figure>
   );
 }

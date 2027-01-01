@@ -57,7 +57,6 @@ export function Board() {
 export default function Breakout() {
   return (
     <figure class="wsp-breakout" id="wsp-breakout">
-      <link rel="stylesheet" href="/css/blog/on-weight-space-programming-breakout.css" />
       <Board />
       <div class="breakout-controls" hidden>
         <div class="breakout-readout">
@@ -90,7 +89,6 @@ export default function Breakout() {
           <span data-policy-status aria-live="polite"></span>
         </div>
       </details>
-      <script type="module" src="/assets/blog/on-weight-space-programming/breakout.js" />
     </figure>
   );
 }

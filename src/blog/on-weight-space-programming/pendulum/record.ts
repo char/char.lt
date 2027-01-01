@@ -7,7 +7,7 @@ import {
   prompt,
   runPendulumAgent,
   type Recording,
-} from "#/src/assets/blog/on-weight-space-programming/mira/pendulum-run.ts";
+} from "../mira/pendulum-run.ts";
 
 const output = ".scratch/wsp-pendulum-recording-v1.json";
 const recorder = createRecorder(output, limits.deadlineMs);

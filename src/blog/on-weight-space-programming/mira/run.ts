@@ -1,12 +1,12 @@
-import { modelId } from "#/src/blog/on-weight-space-programming/shared/model.ts";
-import environmentSource from "#/src/blog/on-weight-space-programming/breakout/minatar-game.ts" with { type: "text" };
+import { modelId } from "../shared/model.ts";
+import environmentSource from "../breakout/minatar-game.ts" with { type: "text" };
 import {
   evaluate,
   finalSeed,
   horizon,
   limits,
   type Submission,
-} from "#/src/blog/on-weight-space-programming/breakout/session.ts";
+} from "../breakout/session.ts";
 import type { TimedEvent } from "./recording.ts";
 import { runExperiment, type AgentRun } from "./experiment.ts";
 

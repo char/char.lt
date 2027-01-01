@@ -165,7 +165,13 @@
       font-variant-numeric: tabular-nums;
     }
   }
+  @media (scripting: none) {
+    & section:has(.transcript) {
+      display: none;
+    }
+  }
   & .agent-metrics {
+    min-height: 1lh;
     display: flex;
     flex-wrap: wrap;
     gap: 0.15em 1em;

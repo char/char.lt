@@ -5,7 +5,7 @@ import {
   plotX,
   plotY,
   total,
-} from "#/src/blog/on-weight-space-programming/neurons/approximation-model.ts";
+} from "./approximation-model.ts";
 
 const figure = document.querySelector<HTMLElement>("#approximation")!;
 const [network, plot] = figure.querySelectorAll("svg");

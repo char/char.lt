@@ -1,12 +1,9 @@
 import { workerSandbox } from "@char/mira/sandbox/avril";
-import type { AgentRun } from "#/src/assets/blog/on-weight-space-programming/mira/experiment.ts";
-import type {
-  TimedEvent,
-  TranscriptData,
-} from "#/src/assets/blog/on-weight-space-programming/mira/recording.ts";
+import type { AgentRun } from "../mira/experiment.ts";
+import type { TimedEvent, TranscriptData } from "../mira/recording.ts";
 import { env, rename } from "avril:std";
 import { writeTextFile } from "avril:fs";
-import { credentialForms } from "#/src/assets/blog/on-weight-space-programming/mira/capture.ts";
+import { credentialForms } from "../mira/capture.ts";
 
 export function createRecorder(output: string, deadlineMs: number) {
   const key = env.get("OPENROUTER_KEY");

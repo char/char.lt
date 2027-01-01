@@ -160,10 +160,6 @@ export default function TwoNeurons() {
       <figcaption data-overflow hidden>
         Part of the curve is above 10.
       </figcaption>
-      <script
-        type="module"
-        src="/assets/blog/on-weight-space-programming/two-neurons.js"
-      />
     </figure>
   );
 }

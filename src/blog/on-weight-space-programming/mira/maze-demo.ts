@@ -1,4 +1,4 @@
-import { playerControls } from "../player.ts";
+import { playerControls } from "../shared/player.ts";
 import { connectAgent } from "./live.ts";
 import { iframeSandbox } from "@char/mira/sandbox/browser";
 import {
@@ -6,12 +6,8 @@ import {
   initialMaze,
   initialMazeSeed,
   wallPath,
-} from "#/src/blog/on-weight-space-programming/maze/maze-board.ts";
-import {
-  solveMaze,
-  solverLimits,
-  type Solution,
-} from "#/src/blog/on-weight-space-programming/maze/maze-solver.ts";
+} from "../maze/maze-board.ts";
+import { solveMaze, solverLimits, type Solution } from "../maze/maze-solver.ts";
 import { parseMazeRecording } from "./maze-recording.ts";
 import { prompt, runMazeAgent } from "./maze-run.ts";
 

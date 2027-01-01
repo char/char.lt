@@ -1,6 +1,6 @@
 import type { Json, Model } from "@char/mira";
 import { openrouter } from "@char/mira/providers/openrouter";
-import { modelId } from "#/src/blog/on-weight-space-programming/shared/model.ts";
+import { modelId } from "../shared/model.ts";
 import type { CapturedEvent } from "./recording.ts";
 
 export function credentialForms(key: string) {

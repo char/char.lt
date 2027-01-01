@@ -1,16 +1,12 @@
-import { playerControls, stepScheduler } from "../player.ts";
+import { playerControls, stepScheduler } from "../shared/player.ts";
 import { connectAgent } from "./live.ts";
-import { boardRenderer } from "#/src/blog/on-weight-space-programming/breakout/board.ts";
-import type { Action } from "#/src/blog/on-weight-space-programming/breakout/minatar-game.ts";
+import { boardRenderer } from "../breakout/board.ts";
+import type { Action } from "../breakout/minatar-game.ts";
 import {
   loadPolicy as openPolicy,
   type PolicyHandle,
-} from "#/src/blog/on-weight-space-programming/breakout/policy-sandbox.ts";
-import {
-  finalSeed,
-  limits,
-  Session,
-} from "#/src/blog/on-weight-space-programming/breakout/session.ts";
+} from "../breakout/policy-sandbox.ts";
+import { finalSeed, limits, Session } from "../breakout/session.ts";
 import { parseTake, recordingSchema, type Recording } from "./recording.ts";
 import { prompt, runAgent } from "./run.ts";
 

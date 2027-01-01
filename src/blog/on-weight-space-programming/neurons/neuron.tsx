@@ -93,10 +93,6 @@ export default function Neuron() {
           </g>
         </svg>
       </div>
-      <script
-        type="module"
-        src="/assets/blog/on-weight-space-programming/neuron.js"
-      ></script>
     </figure>
   );
 }

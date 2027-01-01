@@ -1,9 +1,6 @@
 import { schema as s } from "@char/mira";
-import {
-  runController,
-  sourceLimit,
-} from "#/src/blog/on-weight-space-programming/pendulum/controller.ts";
-import physics from "#/src/blog/on-weight-space-programming/pendulum/physics.ts" with { type: "text" };
+import { runController, sourceLimit } from "../pendulum/controller.ts";
+import physics from "../pendulum/physics.ts" with { type: "text" };
 import { runExperiment, type AgentRun } from "./experiment.ts";
 import { checkTimeline, parseTake, recordingFields } from "./recording.ts";
 
@@ -39,15 +36,61 @@ const state = s.object({
 const frames = s.array(s.object({ state, held: s.number, force: s.number }), {
   maxItems: 1500,
 });
-// One trajectory reconstructed from each recorded sandbox experiment.
-// These aren't submissions and don't have standalone controller source.
+
+// The reconstructed sandbox previews have six decimal places. Storing the
+// second differences of each coordinate in millionths keeps the integers
+// small without losing precision. Official attempts keep full floats.
+const differences = s.array(s.integer, { maxItems: 1500 });
 const preview = s.object({
   ms: s.number,
   label: s.string,
   start: state,
-  frames,
+  secondDifferences: s.object({
+    x: differences,
+    v: differences,
+    a: differences,
+    b: differences,
+    wa: differences,
+    wb: differences,
+    force: differences,
+    held: differences,
+  }),
 });
-export type Preview = s.Infer<typeof preview>;
+
+function unpackPreview({
+  secondDifferences,
+  ...metadata
+}: s.Infer<typeof preview>) {
+  const count = secondDifferences.x.length;
+  function decode(samples: number[]) {
+    if (samples.length !== count) throw new Error("Unequal preview lengths");
+    let delta = 0;
+    let value = 0;
+    return samples.map((difference) => {
+      delta += difference;
+      value += delta;
+      if (!Number.isSafeInteger(value))
+        throw new Error("Invalid preview sample");
+      return value / 1_000_000;
+    });
+  }
+
+  const x = decode(secondDifferences.x);
+  const v = decode(secondDifferences.v);
+  const a = decode(secondDifferences.a);
+  const b = decode(secondDifferences.b);
+  const wa = decode(secondDifferences.wa);
+  const wb = decode(secondDifferences.wb);
+  const force = decode(secondDifferences.force);
+  const held = decode(secondDifferences.held);
+  const frames = x.map((position, i) => ({
+    state: { x: position, v: v[i], a: a[i], b: b[i], wa: wa[i], wb: wb[i] },
+    force: force[i],
+    held: held[i],
+  }));
+  return { ...metadata, frames };
+}
+export type Preview = ReturnType<typeof unpackPreview>;
 
 const attempt = s.object({
   ms: s.number,
@@ -76,7 +119,7 @@ export function parseRecording(input: unknown) {
     (take.status === "complete" && take.attempts.at(-1)?.outcome !== "balanced")
   )
     throw new Error("Invalid controller trial");
-  return take;
+  return { ...take, previews: take.previews?.map(unpackPreview) };
 }
 
 export function runPendulumAgent(run: AgentRun, attempts: Attempt[]) {

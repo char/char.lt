@@ -142,10 +142,6 @@ export default function Pulse() {
           ))}
         </svg>
       </div>
-      <script
-        type="module"
-        src="/assets/blog/on-weight-space-programming/pulse.js"
-      />
     </figure>
   );
 }

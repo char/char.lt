@@ -1,4 +1,4 @@
-import { limits } from "#/src/assets/blog/on-weight-space-programming/mira/pendulum-run.ts";
+import { limits } from "../mira/pendulum-run.ts";
 import { Player, Transcript, TryLive } from "../shared/agent-player.tsx";
 import { modelName } from "../shared/model.ts";
 
@@ -7,12 +7,10 @@ export default function Pendulum() {
     <figure
       class="wsp-breakout"
       id="wsp-pendulum"
-      data-recording="/assets/blog/on-weight-space-programming/mira/pendulum-recording-v1.json"
+      data-recording="/assets/blog/on-weight-space-programming/mira/pendulum-recording-v2.json"
     >
       <figcaption>{modelName} + JavaScript</figcaption>
-      <div data-history hidden>
-        <Transcript defaultSpeed={5} />
-      </div>
+      <Transcript defaultSpeed={5} />
       <svg
         class="pendulum-scene"
         viewBox="-470 -180 940 360"
@@ -95,10 +93,6 @@ export default function Pendulum() {
       </details>
       <TryLive target="controller" limits={limits} />
       <noscript>Enable JavaScript to simulate the pendulum.</noscript>
-      <script
-        type="module"
-        src="/assets/blog/on-weight-space-programming/mira/pendulum-demo.js"
-      />
     </figure>
   );
 }

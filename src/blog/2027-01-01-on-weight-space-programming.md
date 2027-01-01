@@ -2,10 +2,12 @@
 title: "i don't get the 'Weight-Space Programming' hype"
 description: we can compute known functions with a conventional computer
 stylesheets:
-  - /css/vendor/katex.min.css
   - /css/blog/on-weight-space-programming.css
+  - /css/blog/on-weight-space-programming-breakout.css
 featured: true
 ---
+
+<script type="module" src="/assets/blog/on-weight-space-programming/article.js"></script>
 
 ## "weight-space programming"
 

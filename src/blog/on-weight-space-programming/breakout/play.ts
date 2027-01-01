@@ -1,15 +1,9 @@
-import { Session } from "#/src/blog/on-weight-space-programming/breakout/session.ts";
-import { playerControls, stepScheduler } from "./player.ts";
-import {
-  type Action,
-  size,
-} from "#/src/blog/on-weight-space-programming/breakout/minatar-game.ts";
-import {
-  loadPolicy,
-  type PolicyHandle,
-} from "#/src/blog/on-weight-space-programming/breakout/policy-sandbox.ts";
-import { boardRenderer } from "#/src/blog/on-weight-space-programming/breakout/board.ts";
-import { enableIndentation } from "#/src/blog/on-weight-space-programming/shared/indent.ts";
+import { Session } from "./session.ts";
+import { playerControls, stepScheduler } from "../shared/player.ts";
+import { type Action, size } from "./minatar-game.ts";
+import { loadPolicy, type PolicyHandle } from "./policy-sandbox.ts";
+import { boardRenderer } from "./board.ts";
+import { enableIndentation } from "../shared/indent.ts";
 
 const demo = document.querySelector("#wsp-breakout")!;
 const board = demo.querySelector<HTMLDivElement>(".breakout-board")!;

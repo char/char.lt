@@ -1,5 +1,5 @@
 import { schema as s } from "@char/mira";
-import { solverLimits } from "#/src/blog/on-weight-space-programming/maze/maze-solver.ts";
+import { solverLimits } from "../maze/maze-solver.ts";
 import { parseTake, recordingFields } from "./recording.ts";
 
 const submission = s.object({

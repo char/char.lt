@@ -37,10 +37,6 @@ export default function Agent() {
       </details>
       <TryLive target="policy" limits={limits} />
       <noscript>Enable JavaScript to run the policy.</noscript>
-      <script
-        type="module"
-        src="/assets/blog/on-weight-space-programming/mira/demo.js"
-      />
     </figure>
   );
 }

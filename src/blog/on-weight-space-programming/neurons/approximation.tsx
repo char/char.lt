@@ -148,10 +148,6 @@ export default function Approximation() {
       <figcaption>
         each middle circle shows what one neuron adds at the selected x.
       </figcaption>
-      <script
-        type="module"
-        src="/assets/blog/on-weight-space-programming/approximation.js"
-      />
     </figure>
   );
 }

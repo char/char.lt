@@ -1,10 +1,6 @@
 import { createRecorder } from "../shared/recorder.ts";
-import {
-  modelId,
-  prompt,
-  runAgent,
-} from "#/src/assets/blog/on-weight-space-programming/mira/run.ts";
-import type { Recording } from "#/src/assets/blog/on-weight-space-programming/mira/recording.ts";
+import { modelId, prompt, runAgent } from "../mira/run.ts";
+import type { Recording } from "../mira/recording.ts";
 
 const output = ".scratch/mira-recording-v1.json";
 const recorder = createRecorder(output, 480_000);
