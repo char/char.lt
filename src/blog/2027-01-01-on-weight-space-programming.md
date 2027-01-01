@@ -155,7 +155,7 @@ let me break incredible ground by saying: we can do regular computing on the com
 
 contemporary models are RLed for tool calling (where they output, like, `<antml:function_calls>` blocks??) so we can just give them a schema and let them execute code and inspect results.[^toolcalls] this is very useful because you can have a fuzzy natural-language system work in tandem with an exact-but-rigid general-purpose system, so you can automate pretty much any verifiable computer task.
 
-you know what's a verifiable computer task? solving mazes. playing breakout. driving a car over a ramp. balancing an inverted double pendulum. what if we just have the agent write code to do these things instead of making a mini-me transformer model which is isomorphic to writing code to do these things? wouldn't that be lit?
+you know what's a verifiable computer task? solving mazes. playing breakout. driving a car over a ramp. balancing an inverted double pendulum. what if we just have the agent write code to do these things instead of making a mini-me transformer model which is isomorphic to writing code to do these things? wouldn't that be lit? let's try it actually
 
 [^toolcalls]: phenomenologically this would be a pretty cool magic ability to have as a person. am i crazy? can you imagine one of your first memories is the Voice of God going like "if you say this XML incantation, you will black out and then wake up with a bunch of shell command output in front of you" and it like actually works? you could just run bash by talking. i'd watch this as a Suitslike computer science cracked-guy drama. i'm going to cut this footnote before this blog post goes out otherwise everyone's going to think i'm crazy <!-- i'm leaving it in!!! >:D -->
 
