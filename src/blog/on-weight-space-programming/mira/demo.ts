@@ -2,6 +2,7 @@ import { playerControls, stepScheduler } from "../shared/player.ts";
 import { connectAgent } from "./live.ts";
 import { boardRenderer } from "../breakout/board.ts";
 import type { Action } from "../breakout/minatar-game.ts";
+import { observe } from "../breakout/observation.ts";
 import {
   loadPolicy as openPolicy,
   type PolicyHandle,
@@ -106,10 +107,11 @@ function scheduleStep() {
 
 async function prepareTurn(current: Episode) {
   try {
-    current.policy ??= await openPolicy(current.source, {
-      kind: "observed",
-      signal: current.controller.signal,
-    });
+    current.policy ??= await openPolicy(
+      current.source,
+      observe,
+      current.controller.signal,
+    );
     if (episode !== current) return;
     const action = await current.policy.choose(session.state);
     if (episode !== current) return;

@@ -1,6 +1,7 @@
+import type { Json } from "@char/mira";
 import { iframeSandbox } from "@char/mira/sandbox/browser";
 import { type Action, type State, step } from "./minatar-game.ts";
-import { actionSchema, observe } from "./observation.ts";
+import { actionSchema } from "./observation.ts";
 
 export interface PolicyHandle {
   choose(state: State): Promise<Action>;
@@ -9,55 +10,30 @@ export interface PolicyHandle {
 
 export function loadPolicy(
   source: string,
-  options:
-    { kind: "observed"; signal: AbortSignal } | { kind: "handwritten" } = {
-    kind: "handwritten",
-  },
+  view: (state: State) => Json,
+  stop?: AbortSignal,
 ): Promise<PolicyHandle> {
-  const observed = options.kind === "observed";
-  const signature = observed ? "choose(observation)" : "choose(state, step)";
-  const setup = observed ? `"use strict";\n${source}` : source;
-  const timeout = 1500;
-  const firstDeadline = performance.now() + timeout;
-  let firstTurn = true;
   const controller = new AbortController();
-  const signal =
-    options.kind === "observed"
-      ? AbortSignal.any([controller.signal, options.signal])
-      : controller.signal;
+  const signal = stop
+    ? AbortSignal.any([controller.signal, stop])
+    : controller.signal;
   signal.throwIfAborted();
   const ready = Promise.withResolvers<PolicyHandle>();
   let nextState = Promise.withResolvers<State | null>();
   let turn: ReturnType<typeof Promise.withResolvers<Action>> | undefined;
-  let timer = window.setTimeout(
-    () =>
-      controller.abort(
-        new Error(
-          observed ? "Policy timed out" : "The policy took too long to start.",
-        ),
-      ),
-    timeout,
-  );
+  const startTimer = () =>
+    window.setTimeout(
+      () => controller.abort(new Error("Policy timed out")),
+      1500,
+    );
+  let timer = startTimer();
 
   const handle: PolicyHandle = {
     async choose(state) {
       signal.throwIfAborted();
       if (turn) throw new Error("A policy calculation is already in progress.");
       turn = Promise.withResolvers<Action>();
-      timer = window.setTimeout(
-        () =>
-          controller.abort(
-            new Error(
-              observed ? "Policy timed out" : "Policy calculation timed out.",
-            ),
-          ),
-        observed
-          ? firstTurn
-            ? Math.max(0, firstDeadline - performance.now())
-            : timeout
-          : 500,
-      );
-      firstTurn = false;
+      timer = startTimer();
       nextState.resolve(state);
       return turn.promise;
     },
@@ -70,12 +46,12 @@ export function loadPolicy(
   void iframeSandbox()
     .execute({
       code: `
-        const choose = new Function(${JSON.stringify(setup + "\n;return choose;")})();
-        if (typeof choose !== "function") throw new Error("Define ${signature}");
-        ${observed ? "" : `const step = ${step.toString()};`}
+        const choose = new Function(${JSON.stringify(`"use strict";\n${source}\n;return choose;`)})();
+        if (typeof choose !== "function") throw new Error("Define a choose function");
+        const step = ${step.toString()};
         let input = await tools.next(null);
         while (input !== null) {
-          const action = choose(input${observed ? "" : ", step"});
+          const action = choose(input, step);
           input = await tools.next(typeof action === "string" ? action : null);
         }`,
       tools: ["next"],
@@ -100,11 +76,7 @@ export function loadPolicy(
           turn = undefined;
         }
         const state = await nextState.promise;
-        return state === null
-          ? null
-          : observed
-            ? observe(state)
-            : { ...state, bricks: [...state.bricks] };
+        return state && view(state);
       },
     })
     .then(

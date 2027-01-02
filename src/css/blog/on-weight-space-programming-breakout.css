@@ -13,9 +13,6 @@
     box-shadow: 0 0 0 1px var(--accent-col-mute-2);
     background: var(--bg-col);
   }
-  & .breakout-board[data-steering] {
-    touch-action: none;
-  }
   & svg {
     display: block;
     width: 100%;

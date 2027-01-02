@@ -6,7 +6,7 @@ const initial = start(true);
 
 export function Board() {
   return (
-    <div class="breakout-board" aria-label="MinAtar Breakout board">
+    <div class="breakout-board" role="img" aria-label="MinAtar Breakout board">
       <svg viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
         <path
           class="breakout-grid"
@@ -63,11 +63,7 @@ export default function Breakout() {
           <span role="status">Ready</span>
           <span data-count>0 bricks</span>
         </div>
-        <Player name="Game">
-          <button type="button" data-switch-mode>
-            Play manually (arrow keys)
-          </button>
-        </Player>
+        <Player name="Game" />
       </div>
       <details>
         <summary>Policy code</summary>
